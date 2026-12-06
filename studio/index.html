@@ -138,6 +138,7 @@ section{padding-block:84px}
 .bd{padding:6px;overflow:hidden}
 .bd img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 .bd span{padding:8px 8px 6px;display:grid;gap:1px}
+.bd .sw{display:block;aspect-ratio:4/3;border-radius:10px;background-image:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.18),transparent 70%)!important}
 
 .cal{display:grid;gap:12px;max-width:460px;width:100%}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -225,7 +226,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div class="strip">
         <img src="../media/kahwin-india-studio.jpg" alt="Potret pasangan di studio" style="object-position:center 25%">
         <img src="../media/family-studio.jpg" alt="Potret keluarga di studio Beeprography">
-        <img src="../media/komersial-diva-1.jpg" alt="Sesi foto berlatar merah jambu" style="object-position:60% 30%">
+        <img src="../media/headshot-korporat.jpg" alt="Headshot korporat di studio putih" style="object-position:center 20%">
       </div>
       <div class="facts">
         <div><b>2016</b><span>Aktif sejak</span></div>
@@ -248,7 +249,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <img src="../media/headshot-korporat.jpg" alt="Headshot korporat" loading="lazy">
         <img src="../media/komersial-diva-2.jpg" alt="Sesi bersama model berlatar merah jambu" loading="lazy">
         <img src="../media/kahwin-india-studio.jpg" alt="Potret pasangan" loading="lazy">
-        <img src="../media/family-raya.jpg" alt="Foto raya keluarga" loading="lazy">
+        <img src="../media/konvo-kumpulan.jpg" alt="Sesi konvokesyen berkumpulan" loading="lazy">
         <img src="../media/produk-amoicocis.jpg" alt="Foto produk" loading="lazy">
       </div>
     </div>
@@ -359,18 +360,16 @@ var CONFIG = {
   }
 };
 var PACKAGES = [
-  {id:"family",  name:"Family",     desc:"Keluarga, sesuai untuk potret raya dan tahunan", mins:60, pax:6, price:null, img:"../media/family-studio.jpg"},
-  {id:"couple",  name:"Couple",     desc:"Pasangan, pre-wedding atau ulang tahun",         mins:45, pax:2, price:null, img:"../media/kahwin-india-studio.jpg", pos:"center 25%"},
-  {id:"baby",    name:"Baby & Kids",desc:"Bayi dan kanak-kanak bersama ibu bapa",          mins:60, pax:4, price:null, img:"../media/family-raya.jpg", pos:"center 40%"},
-  {id:"maternity",name:"Maternity", desc:"Sesi kehamilan, solo atau bersama pasangan",     mins:45, pax:2, price:null, img:"../media/komersial-diva-1.jpg", pos:"60% 30%"},
-  {id:"grad",    name:"Graduation", desc:"Konvokesyen, solo atau bersama keluarga",        mins:30, pax:4, price:null, img:"../media/konvo-kumpulan.jpg", pos:"center 35%"},
-  {id:"solo",    name:"Solo / Headshot", desc:"Potret individu, profil korporat atau LinkedIn", mins:30, pax:1, price:null, img:"../media/headshot-korporat.jpg", pos:"center 25%"}
+  {id:"family",  name:"Family",      desc:"Potret keluarga di studio",                      mins:60, pax:6, price:null, img:"../media/family-studio.jpg"},
+  {id:"couple",  name:"Couple",      desc:"Pasangan, pre-wedding atau ulang tahun",         mins:45, pax:2, price:null, img:"../media/kahwin-india-studio.jpg", pos:"center 25%"},
+  {id:"convo",   name:"Convo",       desc:"Konvokesyen, solo atau bersama keluarga",        mins:30, pax:4, price:null, img:"../media/konvo-kumpulan.jpg", pos:"center 35%"},
+  {id:"corporate",name:"Corporate",  desc:"Headshot korporat, profil syarikat atau LinkedIn", mins:30, pax:1, price:null, img:"../media/headshot-korporat.jpg", pos:"center 20%"}
 ];
 var BACKDROPS = [
-  {id:"grey",  name:"Classic Grey", desc:"Tekstur kelabu, sesuai semua tema", img:"../media/family-studio.jpg"},
-  {id:"pink",  name:"Pastel Pink",  desc:"Latar merah jambu ceria",           img:"../media/komersial-diva-2.jpg", pos:"center 20%"},
-  {id:"blue",  name:"Soft Blue",    desc:"Latar biru lembut",                 img:"../media/produk-amoicocis.jpg"},
-  {id:"garden",name:"Garden Set",   desc:"Set bunga dan pokok, gaya raya",    img:"../media/family-raya.jpg", pos:"center 40%"}
+  // img: gambar contoh. Kalau tiada gambar lagi, guna color (warna) sahaja.
+  {id:"white", name:"White Studio", desc:"Latar putih bersih, gaya korporat dan moden", img:"../media/headshot-korporat.jpg", pos:"center 20%"},
+  {id:"grey",  name:"Grey Texture", desc:"Tekstur kelabu klasik, sesuai semua tema",     img:"../media/family-studio.jpg"},
+  {id:"brown", name:"Brown",        desc:"Latar coklat hangat",                          color:"#7A5A43"}
 ];
 /* ====================================================================== */
 
@@ -471,7 +470,7 @@ var BACKDROPS = [
         '<p class="muted">Pakej '+esc(p.name)+' termasuk hingga '+p.pax+' orang.'+(extra?' '+extra+' orang tambahan × '+rm(CONFIG.extraPaxPrice)+'.':'')+'</p>'+navRow(state.pax>0);
     }
     if(state.step===4){
-      h='<h3>Pilih backdrop</h3><div class="opts bds">'+BACKDROPS.map(function(b){return '<button type="button" class="opt bd" data-bd="'+b.id+'" aria-pressed="'+(state.bd===b.id)+'"><img src="'+b.img+'" alt="" loading="lazy" style="object-position:'+(b.pos||"center")+'"><span><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small></span></button>'}).join("")+'</div>'+navRow(!!state.bd);
+      h='<h3>Pilih backdrop</h3><div class="opts bds">'+BACKDROPS.map(function(b){return '<button type="button" class="opt bd" data-bd="'+b.id+'" aria-pressed="'+(state.bd===b.id)+'">'+(b.img?'<img src="'+b.img+'" alt="" loading="lazy" style="object-position:'+(b.pos||"center")+'">':'<i class="sw" style="background:'+b.color+'"></i>')+'<span><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small></span></button>'}).join("")+'</div>'+navRow(!!state.bd);
     }
     if(state.step===5){
       h='<h3>Maklumat anda</h3><form id="f" novalidate style="display:grid;gap:14px">'+
