@@ -66,10 +66,13 @@ p{margin:0}
 .hero .lede{color:var(--muted);font-size:1.1rem;max-width:34em;margin:22px auto 0}
 .hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 .strip{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:14px;margin-top:48px;align-items:end}
-.strip img{width:100%;object-fit:cover;border-radius:18px}
-.strip img:nth-child(1),.strip img:nth-child(3){aspect-ratio:3/4}
-.strip img:nth-child(2){aspect-ratio:4/4.4}
-@media (max-width:720px){.strip{grid-template-columns:1fr 1fr;gap:10px}.strip img:nth-child(2){grid-column:span 2;order:-1;aspect-ratio:4/3}.strip img:nth-child(1),.strip img:nth-child(3){aspect-ratio:1}}
+.slot{position:relative;overflow:hidden;border-radius:18px;background:var(--soft)}
+.slot:nth-child(1),.slot:nth-child(3){aspect-ratio:3/4}
+.slot:nth-child(2){aspect-ratio:4/4.4}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 6s ease}
+.slot img.on{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion: reduce){.slot img{transition:none;transform:none}}
+@media (max-width:720px){.strip{grid-template-columns:1fr 1fr;gap:10px}.slot:nth-child(2){grid-column:span 2;order:-1;aspect-ratio:4/3}.slot:nth-child(1),.slot:nth-child(3){aspect-ratio:1}}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:48px}
 .facts div{padding:22px 16px;display:grid;gap:2px;text-align:center}
 .facts div+div{border-left:1px solid var(--line)}
@@ -223,15 +226,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="wrap">
       <span class="eyebrow">Studio foto · Johor Bahru</span>
       <h1>Potret yang anda <em>simpan</em> lama</h1>
-      <p class="lede">Photoshoot keluarga, pasangan, bayi, maternity dan graduasi di studio Beeprography. Pilih tarikh, masa dan backdrop, kemudian tempah terus di sini.</p>
+      <p class="lede">Photoshoot convo, keluarga, korporat, fashion dan produk di studio Beeprography. Pilih tarikh, masa dan backdrop, kemudian tempah terus di sini.</p>
       <div class="cta">
         <a class="btn btn-main" href="#tempah">Pilih tarikh dan tempah</a>
         <a class="btn btn-line" href="#hasil">Tengok hasil kerja</a>
       </div>
-      <div class="strip">
-        <img src="../media/studio-konvo-coklat.jpg" alt="Potret konvokesyen berlatar coklat" style="object-position:center 20%">
-        <img src="../media/konvo-library-3.jpg" alt="Keluarga konvokesyen di set perpustakaan" style="object-position:center 40%">
-        <img src="../media/komersial-maklurve-3.jpg" alt="Photoshoot fashion di studio putih" style="object-position:center 30%">
+      <div class="strip" id="strip">
+        <div class="slot"><img src="../media/studio-konvo-coklat.jpg" alt="Potret konvokesyen berlatar coklat" style="object-position:center 20%" class="on"><img src="../media/peguam-1.jpg" alt="Potret peguam di studio putih" style="object-position:center 20%" loading="lazy"><img src="../media/konvo-library-5.jpg" alt="Graduan di set perpustakaan" style="object-position:center 25%" loading="lazy"><img src="../media/studio-coklat-1.jpg" alt="Potret berlatar coklat" style="object-position:center 25%" loading="lazy"><img src="../media/korporat-putih-3.jpg" alt="Potret korporat wanita di studio putih" style="object-position:center 20%" loading="lazy"></div>
+        <div class="slot"><img src="../media/konvo-library-3.jpg" alt="Keluarga konvokesyen di set perpustakaan" style="object-position:center 40%" class="on"><img src="../media/konvo-kelabu-2.jpg" alt="Keluarga konvokesyen berlatar kelabu" style="object-position:center 40%" loading="lazy"><img src="../media/komersial-maklurve-3.jpg" alt="Photoshoot fashion di studio putih" style="object-position:center 35%" loading="lazy"><img src="../media/konvo-library-4.jpg" alt="Graduan bersama keluarga" style="object-position:center 45%" loading="lazy"><img src="../media/family-studio.jpg" alt="Potret keluarga berlatar kelabu" style="object-position:center 50%" loading="lazy"></div>
+        <div class="slot"><img src="../media/korporat-putih-1.jpg" alt="Potret korporat di studio putih" style="object-position:center 20%" class="on"><img src="../media/komersial-maklurve-4.jpg" alt="Photoshoot fashion berlatar hitam" style="object-position:center 30%" loading="lazy"><img src="../media/studio-korporat-1.jpg" alt="Headshot korporat berlatar kelabu" style="object-position:center 25%" loading="lazy"><img src="../media/komersial-maklurve-2.jpg" alt="Photoshoot fashion di studio putih" style="object-position:center 30%" loading="lazy"><img src="../media/peguam-3.jpg" alt="Potret peguam penuh badan" style="object-position:center 25%" loading="lazy"></div>
       </div>
       <div class="facts">
         <div><b>2016</b><span>Aktif sejak</span></div>
@@ -609,6 +612,18 @@ var BACKDROPS = [
   }
   if(gm)gm.addEventListener("click",function(){gopen=true;gal()});
   document.querySelector(".filters").addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;gcat=c.getAttribute("data-f");gal()});
+  // hero: rotate photos in each slot, staggered
+  (function(){
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var slots=[].slice.call(document.querySelectorAll("#strip .slot"));
+    slots.forEach(function(sl,k){
+      var imgs=sl.querySelectorAll("img"),n=0;
+      setTimeout(function(){setInterval(function(){
+        if(document.hidden)return;
+        imgs[n].classList.remove("on");n=(n+1)%imgs.length;imgs[n].classList.add("on");
+      },4200)},k*1400);
+    });
+  })();
   render();
 })();
 </script>
