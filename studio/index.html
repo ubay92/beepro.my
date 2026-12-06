@@ -204,6 +204,23 @@ section{padding-block:84px}
 footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
 
+/* contact + map */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:stretch}
+.contact-info{display:grid;gap:14px;align-content:center}
+.addr{font-size:1.1rem;font-weight:600}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn svg{flex:none}
+.btn-wa{background:#1FA855;color:#fff}
+.btn-wa:hover{background:#178a45}
+.map{border-radius:22px;overflow:hidden;min-height:340px;background:var(--white);box-shadow:var(--shadow)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+@media (max-width:820px){.contact{grid-template-columns:1fr}.map,.map iframe{min-height:280px}}
+/* floating call / whatsapp */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:grid;gap:10px;transition:opacity .2s,transform .2s}
+.fab.off{opacity:0;transform:translateY(12px);pointer-events:none}
+.fab a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);text-decoration:none}
+.fab-wa{background:#1FA855}
+.fab-tel{background:var(--ink)}
 .todo{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-size:.82em;font-weight:700}
 </style>
 </head>
@@ -216,6 +233,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <a href="#hasil">Hasil</a>
       <a href="#proses">Proses</a>
       <a href="#pakej">Pakej</a>
+      <a href="#lokasi">Lokasi</a>
       <a class="btn btn-main" href="#tempah">Tempah slot</a>
     </nav>
   </div>
@@ -363,6 +381,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     </div>
   </section>
 
+  <section id="lokasi" class="band">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact-info">
+          <span class="eyebrow">Hubungi &amp; lokasi</span>
+          <h2>Jumpa kami di <em>studio</em></h2>
+          <p class="addr"><span data-cfg="address"></span></p>
+          <p class="muted" data-cfg="hours"></p>
+          <div class="contact-btns">
+            <a class="btn btn-wa" data-link="wa" href="https://wa.me/60182671012" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+            <a class="btn btn-main" data-link="tel" href="tel:+60182671012"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.2 1z"/></svg>Telefon</a>
+          </div>
+          <div class="contact-btns">
+            <a class="btn btn-line" data-link="gmaps" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a>
+            <a class="btn btn-line" data-link="waze" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Waze</a>
+          </div>
+        </div>
+        <div class="map"><iframe data-link="embed" title="Peta lokasi studio Beeprography" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap faq">
       <div class="head center"><span class="eyebrow">FAQ</span><h2>Soalan <em>lazim</em></h2></div>
@@ -373,6 +413,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     </div>
   </section>
 </main>
+
+<div class="fab" id="fab">
+  <a class="fab-wa" data-link="wa" href="https://wa.me/60182671012" target="_blank" rel="noopener" aria-label="WhatsApp Beeprography"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+  <a class="fab-tel" data-link="tel" href="tel:+60182671012" aria-label="Telefon Beeprography"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.2 1z"/></svg></a>
+</div>
 
 <footer>
   <div class="wrap">
@@ -388,6 +433,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
    ====================================================================== */
 var CONFIG = {
   whatsapp: "60182671012",
+  phone: "+60182671012",
+  address: "No. 20, Jalan Padi 1, Bandar Baru Uda, 81200 Johor Bahru",
+  hours: "Buka setiap hari, 10 pagi hingga 6 petang (dengan temujanji)",
+  mapQuery: "Beeprography Studio Johor Bahru",   // atau alamat penuh / koordinat "1.4927,103.7414"
   editDays: "7",                 // hari bekerja untuk siap edit
   editedPhotos: "[__]",          // contoh "20" (dipaparkan di "Apa yang anda dapat")
   deposit: 200,                  // RM
@@ -612,6 +661,19 @@ var BACKDROPS = [
   }
   if(gm)gm.addEventListener("click",function(){gopen=true;gal()});
   document.querySelector(".filters").addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;gcat=c.getAttribute("data-f");gal()});
+  // contact links + map
+  (function(){
+    var q=encodeURIComponent(CONFIG.mapQuery);
+    var L={wa:"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Salam Beeprography, saya nak tanya tentang photoshoot studio."),tel:"tel:"+CONFIG.phone,
+      gmaps:"https://www.google.com/maps/search/?api=1&query="+q,waze:"https://waze.com/ul?q="+q+"&navigate=yes",embed:"https://www.google.com/maps?q="+q+"&output=embed"};
+    document.querySelectorAll("[data-link]").forEach(function(a){var k=a.getAttribute("data-link");if(k==="embed")a.src=L.embed;else a.href=L[k]});
+    document.querySelectorAll('[data-cfg="address"]').forEach(function(n){n.textContent=CONFIG.address});
+    document.querySelectorAll('[data-cfg="hours"]').forEach(function(n){n.textContent=CONFIG.hours});
+    var fab=document.getElementById("fab"),hide=[document.getElementById("tempah"),document.getElementById("lokasi")],vis={};
+    if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});fab.classList.toggle("off",!!(vis.tempah||vis.lokasi))},{threshold:.15}).observe(hide[0]),
+      new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});fab.classList.toggle("off",!!(vis.tempah||vis.lokasi))},{threshold:.15}).observe(hide[1]);
+  })();
+
   // hero: rotate photos in each slot, staggered
   (function(){
     if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
