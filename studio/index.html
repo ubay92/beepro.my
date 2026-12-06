@@ -84,6 +84,7 @@ section{padding-block:84px}
 /* gallery: masonry columns */
 .gal{columns:3 260px;column-gap:14px}
 .gal img{width:100%;border-radius:14px;margin-bottom:14px;break-inside:avoid}
+.more-row{display:flex;justify-content:center;margin-top:18px}
 
 /* process: big italic numerals on a soft band */
 .band{background:var(--soft)}
@@ -244,19 +245,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <h2>Hasil dari <em>studio</em> kami</h2>
         <p class="muted">Contoh sesi sebenar di studio Beeprography.</p>
       </div>
-      <div class="gal">
-        <img src="../media/konvo-library-1.jpg" alt="Keluarga konvokesyen di set perpustakaan" loading="lazy">
-        <img src="../media/studio-korporat-1.jpg" alt="Headshot korporat berlatar kelabu" loading="lazy">
-        <img src="../media/studio-coklat-1.jpg" alt="Potret wanita berlatar coklat" loading="lazy">
-        <img src="../media/headshot-korporat.jpg" alt="Headshot korporat di studio putih" loading="lazy">
+      <div class="gal" id="gal">
+        <img src="../media/konvo-library-4.jpg" alt="Graduan bersama keluarga di set perpustakaan" loading="lazy">
         <img src="../media/studio-konvo-coklat.jpg" alt="Potret konvokesyen berlatar coklat" loading="lazy">
+        <img src="../media/studio-korporat-1.jpg" alt="Headshot korporat berlatar kelabu" loading="lazy">
+        <img src="../media/konvo-kelabu-2.jpg" alt="Keluarga konvokesyen berlatar kelabu" loading="lazy">
+        <img src="../media/studio-coklat-1.jpg" alt="Potret wanita berlatar coklat" loading="lazy">
+        <img src="../media/konvo-library-5.jpg" alt="Graduan berdiri di set perpustakaan" loading="lazy">
+        <img src="../media/headshot-korporat.jpg" alt="Headshot korporat di studio putih" loading="lazy">
+        <img src="../media/konvo-library-3.jpg" alt="Keluarga konvokesyen di set perpustakaan" loading="lazy">
+        <img src="../media/studio-uniform-1.jpg" alt="Potret beruniform berlatar kelabu" loading="lazy">
         <img src="../media/family-studio.jpg" alt="Potret keluarga berlatar kelabu" loading="lazy">
+        <img src="../media/konvo-library-6.jpg" alt="Graduan duduk di set perpustakaan" loading="lazy">
         <img src="../media/studio-kelabu-1.jpg" alt="Potret wanita berlatar kelabu gelap" loading="lazy">
-        <img src="../media/konvo-library-2.jpg" alt="Graduan bersama ibu bapa" loading="lazy">
-        <img src="../media/studio-korporat-2.jpg" alt="Headshot korporat" loading="lazy">
-        <img src="../media/kahwin-india-studio.jpg" alt="Potret pasangan berlatar kelabu" loading="lazy">
-        <img src="../media/studio-korporat-3.jpg" alt="Potret korporat berlatar kelabu cerah" loading="lazy">
+        <img class="more" hidden src="../media/konvo-kelabu-1.jpg" alt="Keluarga besar konvokesyen berlatar kelabu" loading="lazy">
+        <img class="more" hidden src="../media/konvo-library-7.jpg" alt="Graduan bersama keluarga di set perpustakaan" loading="lazy">
+        <img class="more" hidden src="../media/studio-korporat-2.jpg" alt="Headshot korporat" loading="lazy">
+        <img class="more" hidden src="../media/konvo-library-1.jpg" alt="Keluarga konvokesyen di set perpustakaan" loading="lazy">
+        <img class="more" hidden src="../media/studio-korporat-3.jpg" alt="Potret korporat berlatar kelabu cerah" loading="lazy">
+        <img class="more" hidden src="../media/konvo-library-2.jpg" alt="Graduan bersama ibu bapa" loading="lazy">
+        <img class="more" hidden src="../media/kahwin-india-studio.jpg" alt="Potret pasangan berlatar kelabu" loading="lazy">
       </div>
+      <div class="more-row"><button class="btn btn-line" type="button" id="gal-more">Tengok lagi gambar</button></div>
     </div>
   </section>
 
@@ -374,7 +384,7 @@ var BACKDROPS = [
   {id:"white",  name:"White Studio", desc:"Latar putih bersih, gaya korporat dan moden", img:"../media/headshot-korporat.jpg", pos:"center 20%"},
   {id:"grey",   name:"Grey Texture", desc:"Tekstur kelabu klasik, sesuai semua tema",     img:"../media/studio-korporat-2.jpg", pos:"center 25%"},
   {id:"brown",  name:"Brown",        desc:"Latar coklat hangat, popular untuk konvo",     img:"../media/studio-coklat-1.jpg", pos:"center 25%"},
-  {id:"library",name:"Library Set",  desc:"Set perpustakaan klasik dengan karpet",        img:"../media/konvo-library-2.jpg", pos:"center 35%"}
+  {id:"library",name:"Library Set",  desc:"Set perpustakaan klasik dengan karpet",        img:"../media/konvo-library-5.jpg", pos:"center 30%"}
 ];
 /* ====================================================================== */
 
@@ -562,6 +572,8 @@ var BACKDROPS = [
   }
   function alertBox(msg){var p=$(".pane");var n=el("p",{class:"err"},esc(msg));p.insertBefore(n,p.children[1])}
 
+  var gm=document.getElementById("gal-more");
+  if(gm)gm.addEventListener("click",function(){document.querySelectorAll("#gal .more").forEach(function(n){n.hidden=false});gm.parentNode.remove()});
   render();
 })();
 </script>
