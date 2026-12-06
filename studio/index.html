@@ -130,6 +130,10 @@ section{padding-block:84px}
 .opts.durs .opt b{white-space:nowrap;font-size:.95rem}
 .opts.durs .opt{padding:12px 6px}
 .opt.toggle{position:relative;padding-left:48px}
+.bd .p{font-size:1.15rem;white-space:nowrap}
+.bd .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 6px 6px}
+.bd .thumbs img{aspect-ratio:1;border-radius:6px}
+.addon-img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
 .opt.toggle::before{content:"";position:absolute;left:16px;top:16px;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);background:var(--white)}
 .opt.toggle[aria-pressed="true"]::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--white)}
 .pkg .btn{padding:9px 18px;min-height:42px;font-size:.9rem}
@@ -154,7 +158,7 @@ section{padding-block:84px}
 .opt[aria-pressed="true"]{border-color:var(--ink);background:var(--soft);box-shadow:0 0 0 1px var(--ink) inset}
 .opt b{font-weight:700}
 .opt small{color:var(--muted);font-size:.86rem}
-.opt .p{font:400 1.4rem/1.1 var(--serif);margin-top:4px}
+.opt .p{font:400 1.4rem/1.1 var(--serif);margin-top:4px;display:block}
 .opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .opts.bds{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bd{padding:6px;overflow:hidden}
@@ -293,7 +297,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <button type="button" class="chip" data-f="all" aria-pressed="true">Semua</button>
         <button type="button" class="chip" data-f="konvo" aria-pressed="false">Convo</button>
         <button type="button" class="chip" data-f="potret" aria-pressed="false">Potret &amp; Korporat</button>
-        <button type="button" class="chip" data-f="komersial" aria-pressed="false">Fashion &amp; Produk</button>
+        <button type="button" class="chip" data-f="komersial" aria-pressed="false">Fashion</button>
+        <button type="button" class="chip" data-f="produk" aria-pressed="false">Produk &amp; Makanan</button>
       </div>
       <div class="gal" id="gal">
         <img data-cat="konvo" src="../media/konvo-library-4.jpg" alt="Graduan bersama keluarga di set perpustakaan" loading="lazy">
@@ -305,7 +310,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <img data-cat="komersial" src="../media/komersial-maklurve-4.jpg" alt="Photoshoot fashion berlatar hitam" loading="lazy">
         <img data-cat="potret" src="../media/peguam-1.jpg" alt="Potret peguam di studio putih" loading="lazy">
         <img data-cat="konvo" src="../media/konvo-library-3.jpg" alt="Keluarga konvokesyen di set perpustakaan" loading="lazy">
-        <img data-cat="komersial" src="../media/produk-nasi.jpg" alt="Foto produk makanan" loading="lazy">
+        <img data-cat="produk" src="../media/produk-nasi.jpg" alt="Foto produk makanan" loading="lazy">
         <img data-cat="potret" src="../media/korporat-putih-3.jpg" alt="Potret korporat wanita di studio putih" loading="lazy">
         <img data-cat="konvo" src="../media/konvo-library-5.jpg" alt="Graduan berdiri di set perpustakaan" loading="lazy">
         <img class="more" data-cat="potret" hidden src="../media/studio-korporat-1.jpg" alt="Headshot korporat berlatar kelabu" loading="lazy">
@@ -330,8 +335,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <img class="more" data-cat="komersial" hidden src="../media/komersial-maklurve-1.jpg" alt="Photoshoot fashion di studio putih" loading="lazy">
         <img class="more" data-cat="konvo" hidden src="../media/konvo-library-2.jpg" alt="Graduan bersama ibu bapa" loading="lazy">
         <img class="more" data-cat="potret" hidden src="../media/kahwin-india-studio.jpg" alt="Potret pasangan berlatar kelabu" loading="lazy">
-        <img class="more" data-cat="komersial" hidden src="../media/komersial-diva-2.jpg" alt="Foto produk bersama model" loading="lazy">
-        <img class="more" data-cat="komersial" hidden src="../media/produk-amoicocis.jpg" alt="Foto produk makanan" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/komersial-diva-2.jpg" alt="Foto produk bersama model" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-amoicocis.jpg" alt="Foto produk makanan" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-daurora-2.jpg" alt="Flat lay minyak wangi dengan bunga" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-mooncake.jpg" alt="Foto makanan berkonsep, kuih bulan" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-beaube-1.jpg" alt="Produk kecantikan dengan latar satin" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-sambal-design.jpg" alt="Design poster produk sambal" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-susu-2.jpg" alt="Produk minuman berkonsep jagung" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-ayammadu-2.jpg" alt="Foto makanan berkonsep, ayam panggang" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-otai.jpg" alt="Produk kopi berlatar gelap" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-daurora-1.jpg" alt="Flat lay minyak wangi" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-redvelvet.jpg" alt="Kek berlatar merah" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-susu-1.jpg" alt="Produk minuman berkonsep strawberi" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-daging.jpg" alt="Foto makanan di atas meja kayu" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-beaube-2.jpg" alt="Produk kecantikan berlatar merah" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-amoicocis-2.jpg" alt="Produk coklat berkonsep" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-ayammadu-1.jpg" alt="Produk rempah berlatar putih" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-daurora-4.jpg" alt="Minyak wangi atas marmar" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-amoicocis-3.jpg" alt="Produk coklat berlatar biru" loading="lazy">
+        <img class="more" data-cat="produk" hidden src="../media/produk-daurora-3.jpg" alt="Flat lay minyak wangi atas marmar" loading="lazy">
       </div>
       <div class="more-row"><button class="btn btn-line" type="button" id="gal-more">Tengok lagi gambar</button></div>
     </div>
@@ -430,7 +452,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Boleh bawa pakaian sendiri?</summary><p>Boleh. Bawa 1 hingga 2 set pakaian ikut tema backdrop yang dipilih.</p></details>
       <details><summary>Bila gambar siap?</summary><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari selepas sesi.</p></details>
       <details><summary>Berapa ramai boleh masuk satu sesi?</summary><p>Sesi studio boleh hingga 10 orang. Harga ikut tempoh sesi, tak kira bilangan orang.</p></details>
-      <details><summary>Macam mana harga produk dikira?</summary><p>RM100 untuk setiap produk, termasuk makanan. Kalau satu produk ada 3 variasi atau lebih (contoh perisa atau warna), anda dapat diskaun RM50. Contoh 3 variasi RM250, 5 variasi RM450.</p></details>
+      <details><summary>Macam mana harga produk dikira?</summary><p>Ada dua gaya. Flat lay RM100 setiap produk, termasuk makanan. Kalau satu produk ada 3 variasi atau lebih (contoh perisa atau warna), anda dapat diskaun RM50: 3 variasi RM250, 5 variasi RM450. Gaya konsep RM130 setiap produk tanpa diskaun, dan anda perlu bawa prop sendiri. Nak design poster produk sekali? Tambah RM100 setiap design.</p></details>
     </div>
   </section>
 </main>
@@ -464,7 +486,7 @@ var CONFIG = {
   sessions: [{mins:30,price:200,label:"30 minit"},{mins:60,price:350,label:"1 jam"},{mins:120,price:650,label:"2 jam"}],
   maxPax: 10,                    // had orang untuk sesi studio
   corporate: {price:100, photos:5, mins:30},          // corporate solo: 1 orang, 5 gambar
-  product: {price:100, variantDiscount:50, variantMin:3, mins:60},  // RM100 seproduk; variasi produk sama (3+) diskaun RM50
+  product: {price:100, variantDiscount:50, variantMin:3, konsepPrice:130, designPrice:100, mins:60},  // Flat lay RM100 seproduk (variasi sama 3+ diskaun RM50); Konsep RM130 seproduk, tiada diskaun
   deposit: 200,                  // bayaran awal maksimum; kalau jumlah kurang, bayar penuh
   print8r: {price:30, pcs:2},    // tambahan cetak 8R segera: RM30 untuk 2 keping
   openDays: [0,1,2,3,4,5,6],     // 0 = Ahad ... 6 = Sabtu
@@ -482,9 +504,16 @@ var CONFIG = {
 var PACKAGES = [
   {id:"sesi",      kind:"session",   name:"Sesi Studio",      desc:"Family, couple, convo, corporate, fashion atau kumpulan. Hingga 10 orang, semua backdrop.", img:"../media/konvo-library-3.jpg", pos:"center 45%"},
   {id:"corporate", kind:"corporate", name:"Corporate Solo",   desc:"Untuk gambar LinkedIn atau resume. 1 orang, 5 gambar siap edit (5 pose). White studio atau abstract.", img:"../media/korporat-putih-1.jpg", pos:"center 20%"},
-  {id:"produk",    kind:"product",   name:"Produk & Makanan", desc:"RM100 seproduk. Satu produk dengan 3 variasi atau lebih, diskaun RM50.", img:"../media/produk-nasi.jpg", pos:"center"}
+  {id:"produk",    kind:"product",   name:"Produk & Makanan", desc:"Flat lay atau berkonsep, termasuk makanan. Backdrop khas untuk produk.", img:"../media/produk-nasi.jpg", pos:"center"}
 ];
 var SESSION_TYPES = ["Family","Couple","Convo","Corporate","Fashion","Kumpulan","Lain-lain"];
+// backdrop khas produk (dipilih di langkah 1, bukan backdrop studio)
+var PRODUCT_STYLES = [
+  {id:"flatlay", name:"Flat Lay", desc:"Latar kosong, warna atau marmar, fokus pada produk. 3 variasi produk sama dapat diskaun RM50.", img:"../media/produk-daurora-3.jpg", pos:"center 60%",
+   samples:["../media/produk-beaube-2.jpg","../media/produk-redvelvet.jpg","../media/produk-ayammadu-1.jpg"]},
+  {id:"konsep",  name:"Konsep",   desc:"Set berkonsep dengan prop dan susunan gaya. Sila bawa prop sendiri.", img:"../media/produk-mooncake.jpg", pos:"center",
+   samples:["../media/produk-beaube-1.jpg","../media/produk-ayammadu-2.jpg","../media/produk-susu-1.jpg"]}
+];
 var BACKDROPS = [
   {id:"white",  name:"White Studio", desc:"Latar putih bersih, gaya moden, korporat dan fashion", img:"../media/korporat-putih-2.jpg", pos:"center 35%"},
   {id:"grey",   name:"Grey Texture", desc:"Tekstur kelabu cair, sesuai family dan convo",  img:"../media/konvo-kelabu-1.jpg", pos:"center 40%"},
@@ -519,7 +548,7 @@ var BACKDROPS = [
   function priceLines(p){
     if(p.kind==="session")return CONFIG.sessions.map(function(d){return '<span class="pl"><small>'+d.label+'</small><b>'+rm(d.price)+'</b></span>'}).join("");
     if(p.kind==="corporate")return '<span class="pl"><small>'+CONFIG.corporate.photos+' gambar</small><b>'+rm(CONFIG.corporate.price)+'</b></span>';
-    var c=CONFIG.product;return '<span class="pl"><small>1 produk</small><b>'+rm(c.price)+'</b></span><span class="pl"><small>1 produk, 3 variasi</small><b>'+rm(3*c.price-c.variantDiscount)+'</b></span><span class="pl"><small>1 produk, 5 variasi</small><b>'+rm(5*c.price-c.variantDiscount)+'</b></span>';
+    var c=CONFIG.product;return '<span class="pl"><small>Flat lay, 1 produk</small><b>'+rm(c.price)+'</b></span><span class="pl"><small>Flat lay, 3 variasi</small><b>'+rm(3*c.price-c.variantDiscount)+'</b></span><span class="pl"><small>Flat lay, 5 variasi</small><b>'+rm(5*c.price-c.variantDiscount)+'</b></span><span class="pl"><small>Konsep, 1 produk</small><b>'+rm(c.konsepPrice)+'</b></span><span class="pl"><small>Tambah design poster</small><b>+'+rm(c.designPrice)+'</b></span>';
   }
   var list=$("#pkg-list");
   PACKAGES.forEach(function(p){
@@ -529,10 +558,10 @@ var BACKDROPS = [
       '<div class="side"><button class="btn btn-main" type="button" data-pick="'+p.id+'">Tempah</button></div>';
     list.appendChild(c);
   });
-  list.addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;state.pkg=b.getAttribute("data-pick");state.time=null;go(pkg().kind==="session"?0:1);document.getElementById("tempah").scrollIntoView()});
+  list.addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;state.pkg=b.getAttribute("data-pick");state.time=null;go(pkg().kind!=="corporate"?0:1);document.getElementById("tempah").scrollIntoView()});
 
   // state
-  var state={step:0,pkg:null,date:null,time:null,pax:1,prints:0,dur:30,stype:null,products:1,same:false,bd:null,name:"",phone:"",email:"",notes:"",booked:{},ref:null};
+  var state={step:0,pkg:null,date:null,time:null,pax:1,prints:0,dur:30,pstyle:null,designs:0,stype:null,products:1,same:false,bd:null,name:"",phone:"",email:"",notes:"",booked:{},ref:null};
   var STEPS=["Pakej","Tarikh","Masa","Bilangan","Backdrop","Maklumat","Bayar"];
   var today=new Date(); today.setHours(0,0,0,0);
   var view=new Date(today.getFullYear(),today.getMonth(),1);
@@ -542,23 +571,26 @@ var BACKDROPS = [
   function kind(){var p=pkg();return p?p.kind:null}
   function slotMins(){var k=kind();return k==="session"?state.dur:k==="corporate"?CONFIG.corporate.mins:CONFIG.product.mins}
   function durLabel(){var d=CONFIG.sessions.find(function(x){return x.mins===state.dur});return d?d.label:""}
-  function prodDiscount(){var c=CONFIG.product;return(state.same&&state.products>=c.variantMin)?c.variantDiscount:0}
+  function prodDiscount(){var c=CONFIG.product;return(state.pstyle==="flatlay"&&state.same&&state.products>=c.variantMin)?c.variantDiscount:0}
+  function prodUnit(){return state.pstyle==="konsep"?CONFIG.product.konsepPrice:CONFIG.product.price}
+  function bdObj(){return BACKDROPS.concat(PRODUCT_STYLES).find(function(b){return b.id===state.bd})}
   function baseCost(){var k=kind();if(!k)return null;
     if(k==="session"){var d=CONFIG.sessions.find(function(x){return x.mins===state.dur});return d?d.price:null}
     if(k==="corporate")return CONFIG.corporate.price;
-    return state.products*CONFIG.product.price-prodDiscount()}
+    if(!state.pstyle)return null;return state.products*prodUnit()-prodDiscount()+state.designs*CONFIG.product.designPrice}
   function totals(){var b=baseCost();return b==null?null:b+(kind()==="product"?0:printCost())}
   function depositOf(t){return t==null?null:Math.min(CONFIG.deposit,t)}
   function pkgLabel(){var p=pkg();if(!p)return"—";var k=p.kind;
     if(k==="session")return p.name+(state.stype?" · "+state.stype:"")+" · "+durLabel();
     if(k==="corporate")return p.name+" · "+CONFIG.corporate.photos+" gambar";
-    return p.name}
+    var st=PRODUCT_STYLES.find(function(x){return x.id===state.pstyle});return p.name+(st?" · "+st.name:"")}
   function countLabel(){return kind()==="product"?state.products+" produk"+(state.same?" (variasi sama)":""):(kind()==="corporate"?"1 orang":state.pax+" orang")}
 
   function renderSum(){
-    var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
+    var p=pkg(),bd=bdObj();
     var rows=[["Pakej",pkgLabel()],["Tarikh",state.date?niceDate(state.date):"—"],["Masa",state.time?ampm(state.time)+" ("+slotMins()+" minit)":"—"],["Bilangan",p?countLabel():"—"],["Backdrop",bd?bd.name:"—"]];
     if(kind()==="product"&&prodDiscount())rows.push(["Diskaun variasi","−"+rm(prodDiscount())]);
+    if(kind()==="product"&&state.designs)rows.push(["Design produk",state.designs+" × "+rm(CONFIG.product.designPrice)]);
     if(state.prints&&kind()!=="product")rows.push(["Cetak 8R segera",(state.prints*CONFIG.print8r.pcs)+" keping · "+rm(printCost())]);
     $("#sum").innerHTML=rows.map(function(r){return"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>"}).join("");
     var t=totals();$("#total").textContent=rm(t);
@@ -580,13 +612,16 @@ var BACKDROPS = [
     var P=$("#panes"),h="";
     var p=pkg();
     if(state.step===0){
-      var from={session:"dari "+rm(CONFIG.sessions[0].price),corporate:rm(CONFIG.corporate.price),product:rm(CONFIG.product.price)+" / produk"};
+      var from={session:"dari "+rm(CONFIG.sessions[0].price),corporate:rm(CONFIG.corporate.price),product:"dari "+rm(CONFIG.product.price)+" / produk"};
       h='<h3>Pilih pakej</h3><div class="opts">'+PACKAGES.map(function(x){return '<button type="button" class="opt" data-pkg="'+x.id+'" aria-pressed="'+(state.pkg===x.id)+'"><b>'+esc(x.name)+'</b><small>'+esc(x.desc)+'</small><span class="p">'+from[x.kind]+'</span></button>'}).join("")+'</div>';
       if(kind()==="session"){
         h+='<div class="sub"><b>Jenis sesi</b><div class="chips">'+SESSION_TYPES.map(function(t){return '<button type="button" class="chip" data-stype="'+t+'" aria-pressed="'+(state.stype===t)+'">'+t+'</button>'}).join("")+'</div></div>'+
            '<div class="sub"><b>Tempoh sesi</b><div class="opts durs">'+CONFIG.sessions.map(function(d){return '<button type="button" class="opt" data-dur="'+d.mins+'" aria-pressed="'+(state.dur===d.mins)+'"><b>'+d.label+'</b><span class="p">'+rm(d.price)+'</span></button>'}).join("")+'</div></div>';
       }
-      h+=navRow(!!state.pkg&&(kind()!=="session"||!!state.stype));
+      if(kind()==="product"){
+        h+='<div class="sub"><b>Gaya gambar produk</b><div class="opts bds">'+PRODUCT_STYLES.map(function(b){var pr=b.id==="konsep"?CONFIG.product.konsepPrice:CONFIG.product.price;return '<button type="button" class="opt bd" data-pstyle="'+b.id+'" aria-pressed="'+(state.pstyle===b.id)+'"><img src="'+b.img+'" alt="" loading="lazy" style="object-position:'+(b.pos||"center")+'"><span><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small><span class="p">'+rm(pr)+' / produk</span></span><span class="thumbs">'+b.samples.map(function(u){return '<img src="'+u+'" alt="" loading="lazy">'}).join("")+'</span></button>'}).join("")+'</div></div>';
+      }
+      h+=navRow(!!state.pkg&&(kind()!=="session"||!!state.stype)&&(kind()!=="product"||!!state.pstyle));
     }
     if(state.step===1){
       var y=view.getFullYear(),m=view.getMonth();
@@ -618,8 +653,10 @@ var BACKDROPS = [
       if(kind()==="product"){
         var c=CONFIG.product;
         h='<h3>Berapa produk?</h3><div class="count"><button type="button" data-products="-1" aria-label="Kurang">−</button><output aria-live="polite">'+state.products+'</output><button type="button" data-products="1" aria-label="Tambah">+</button></div>'+
-          '<p class="muted">'+rm(c.price)+' setiap produk. Termasuk makanan.</p>'+
-          '<button type="button" class="opt toggle" data-same aria-pressed="'+state.same+'"><b>Semua ialah variasi produk yang sama</b><small>Contoh 1 produk dengan 3 perisa atau warna. '+c.variantMin+' variasi ke atas dapat diskaun '+rm(c.variantDiscount)+'.</small></button>'+navRow(state.products>0);
+          '<p class="muted">'+(state.pstyle==="konsep"?'Konsep: '+rm(c.konsepPrice)+' setiap produk. Sila bawa prop sendiri.':'Flat lay: '+rm(c.price)+' setiap produk. Termasuk makanan.')+'</p>'+
+          (state.pstyle==="konsep"?'':'<button type="button" class="opt toggle" data-same aria-pressed="'+state.same+'"><b>Semua ialah variasi produk yang sama</b><small>Contoh 1 produk dengan 3 perisa atau warna. '+c.variantMin+' variasi ke atas dapat diskaun '+rm(c.variantDiscount)+'.</small></button>')+
+          '<div class="addon"><img class="addon-img" src="../media/produk-sambal-design.jpg" alt="Contoh design poster produk"><div><b>Tambah design poster produk</b><small>'+rm(c.designPrice)+' setiap design, macam poster sambal ini</small></div>'+
+          '<div class="count sm"><button type="button" data-designs="-1" aria-label="Kurang design">−</button><output aria-live="polite">'+state.designs+'</output><button type="button" data-designs="1" aria-label="Tambah design">+</button></div></div>'+navRow(state.products>0);
       }else if(kind()==="corporate"){
         h='<h3>Corporate Solo</h3><p class="muted">1 orang, '+CONFIG.corporate.photos+' gambar siap edit dengan 5 pose. Pilih white studio atau backdrop abstract di langkah seterusnya.</p>'+addon+navRow(true);
       }else{
@@ -661,15 +698,15 @@ var BACKDROPS = [
   }
 
   function waLink(){
-    var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd}),t=totals();
+    var p=pkg(),bd=bdObj(),t=totals();
     var msg="Salam Beeprography, saya nak sahkan tempahan studio:\n"+
       "No. tempahan: "+state.ref+"\nPakej: "+pkgLabel()+"\nTarikh: "+niceDate(state.date)+"\nMasa: "+ampm(state.time)+" ("+slotMins()+" minit)\n"+
       "Bilangan: "+countLabel()+"\nBackdrop: "+bd.name+(state.prints&&kind()!=="product"?"\nCetak 8R segera: "+(state.prints*CONFIG.print8r.pcs)+" keping ("+rm(printCost())+")":"")+"\nJumlah: "+rm(t)+"\nNama: "+state.name+"\nTelefon: "+state.phone+
-      (state.notes?"\nCatatan: "+state.notes:"")+"\n\nResit bayaran "+rm(depositOf(t))+" saya lampirkan.";
+      (kind()==="product"&&state.designs?"\nDesign poster produk: "+state.designs+" ("+rm(state.designs*CONFIG.product.designPrice)+")":"")+(state.pstyle==="konsep"&&kind()==="product"?"\nSaya akan bawa prop sendiri.":"")+(state.notes?"\nCatatan: "+state.notes:"")+"\n\nResit bayaran "+rm(depositOf(t))+" saya lampirkan.";
     return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
   }
 
-  function go(n){state.step=n;render()}
+  function go(n){if(n===4&&kind()==="product")n=state.step<4?5:3;state.step=n;render()}
 
   function loadBooked(date){
     if(!CONFIG.apiUrl||state.booked[date])return Promise.resolve();
@@ -678,10 +715,12 @@ var BACKDROPS = [
 
   $("#panes").addEventListener("click",function(e){
     var t=e.target.closest("button,a");if(!t)return;
-    if(t.hasAttribute("data-pkg")){state.pkg=t.getAttribute("data-pkg");state.time=null;if(kind()==="corporate")state.pax=1;render();return}
+    if(t.hasAttribute("data-pkg")){var was=kind();state.pkg=t.getAttribute("data-pkg");state.time=null;if(kind()==="corporate")state.pax=1;if((was==="product")!==(kind()==="product"))state.bd=kind()==="product"?state.pstyle:null;render();return}
     if(t.hasAttribute("data-stype")){state.stype=t.getAttribute("data-stype");render();return}
     if(t.hasAttribute("data-dur")){state.dur=+t.getAttribute("data-dur");state.time=null;render();return}
-    if(t.hasAttribute("data-products")){state.products=Math.max(1,Math.min(30,state.products+ +t.getAttribute("data-products")));render();return}
+    if(t.hasAttribute("data-products")){state.products=Math.max(1,Math.min(30,state.products+ +t.getAttribute("data-products")));state.designs=Math.min(state.designs,state.products);render();return}
+    if(t.hasAttribute("data-pstyle")){state.pstyle=t.getAttribute("data-pstyle");state.bd=state.pstyle;render();return}
+    if(t.hasAttribute("data-designs")){state.designs=Math.max(0,Math.min(state.products,state.designs+ +t.getAttribute("data-designs")));render();return}
     if(t.hasAttribute("data-same")){state.same=!state.same;render();return}
     if(t.hasAttribute("data-mon")){view.setMonth(view.getMonth()+ +t.getAttribute("data-mon"));render();return}
     if(t.hasAttribute("data-date")){state.date=t.getAttribute("data-date");state.time=null;render();return}
@@ -705,8 +744,8 @@ var BACKDROPS = [
 
   function submit(btn){
     state.ref="BPS-"+state.date.replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-    var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
-    var data={ref:state.ref,package:pkgLabel(),mins:slotMins(),date:state.date,time:state.time,pax:kind()==="product"?0:state.pax,products:kind()==="product"?state.products:0,prints8r:kind()==="product"?0:state.prints*CONFIG.print8r.pcs,backdrop:bd.name,total:totals(),deposit:depositOf(totals()),name:state.name,phone:state.phone,email:state.email,notes:state.notes};
+    var p=pkg(),bd=bdObj();
+    var data={ref:state.ref,package:pkgLabel(),mins:slotMins(),date:state.date,time:state.time,pax:kind()==="product"?0:state.pax,products:kind()==="product"?state.products:0,designs:kind()==="product"?state.designs:0,prints8r:kind()==="product"?0:state.prints*CONFIG.print8r.pcs,backdrop:bd.name,total:totals(),deposit:depositOf(totals()),name:state.name,phone:state.phone,email:state.email,notes:state.notes};
     var link=waLink();
     var win=window.open(link,"_blank");
     function done(){render();if(!win)location.href=link}
