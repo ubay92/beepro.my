@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Foto Beeprography | Tempah Photoshoot di Johor Bahru</title>
+<meta name="description" content="Studio foto di Johor Bahru untuk photoshoot keluarga, pasangan, bayi, maternity dan graduasi. Pilih tarikh, masa dan backdrop, kemudian tempah terus secara online.">
+<link rel="canonical" href="https://beeprography.com/studio/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Studio Foto Beeprography, Johor Bahru">
+<meta property="og:description" content="Tempah photoshoot studio secara online: pilih tarikh, masa dan backdrop.">
+<meta property="og:image" content="https://beeprography.com/media/family-studio.jpg">
+<meta name="theme-color" content="#0F1A2C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one long landing page that ends in a step-by-step booking card (package, date, time, people, backdrop, details, pay) */
+:root{
+  --ink:#0F1A2C; --panel:#162540; --panel-2:#1C2E4F; --line:#2A3C5A; --text:#EEF1F6; --muted:#9DAAC0;
+  --amber:#F2A541; --on-amber:#1A1206; --ok:#5FD49A; --bad:#FF7A7A;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;text-wrap:balance;margin:0;text-transform:uppercase}
+h2{font-size:clamp(2.3rem,5vw,3.4rem)}
+h3{font-size:1.5rem}
+p{margin:0}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font:700 1rem var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;min-height:48px}
+.btn-main{background:var(--amber);color:var(--on-amber)}
+.btn-main:hover{filter:brightness(1.07)}
+.btn-main:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn-line{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-line:hover{border-color:var(--text)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:block;width:140px;aspect-ratio:900/226;background:var(--text);-webkit-mask:url("/media/logo-beepro.png") center/contain no-repeat;mask:url("/media/logo-beepro.png") center/contain no-repeat}
+.top .btn{padding:9px 16px;min-height:40px;font-size:.92rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-block:48px 64px}
+.hero h1{font-size:clamp(3rem,7.5vw,5.6rem)}
+.hero-copy{display:grid;gap:20px;min-width:0}
+.hero .lede{color:var(--muted);font-size:1.12rem;max-width:32em}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{flex:none;margin-top:5px}
+.hero-pics{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:min(520px,90vw)}
+.hero-pics img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.hero-pics img:first-child{grid-row:span 2}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:28px 48px}.hero-pics{height:min(420px,100vw)}}
+
+section{padding-block:64px;border-top:1px solid var(--line)}
+.head{display:grid;gap:12px;margin-bottom:32px;max-width:40em}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:10px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.gal .tall{grid-row:span 2}
+@media (max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{position:relative;display:grid;gap:8px;align-content:start;padding-top:60px;min-width:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--amber);color:var(--on-amber);font:800 1.4rem var(--display);display:grid;place-items:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:22px;left:58px;right:-14px;height:2px;background:var(--amber);opacity:.5}
+.steps p{color:var(--muted);font-size:.96rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:36px}.steps li::after{display:none}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* what you get */
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.get div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:6px}
+.get b{font-size:1.6rem;font-family:var(--display);color:var(--amber);line-height:1}
+.get span{color:var(--muted);font-size:.95rem}
+
+/* packages */
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pkg{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.pkg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pkg .in{padding:18px;display:grid;gap:8px;align-content:start}
+.pkg .price{font:800 1.9rem var(--display);color:var(--amber);line-height:1}
+.pkg .meta{color:var(--muted);font-size:.92rem}
+.pkg .btn{margin-top:6px;justify-self:start;padding:10px 18px;min-height:44px}
+
+/* booking */
+#tempah{background:linear-gradient(180deg,var(--ink),#0B1424)}
+.book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.book>*{min-width:0}
+@media (max-width:900px){.book{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stepper{list-style:none;margin:0;padding:14px 16px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.stepper li{flex:none;font-size:.82rem;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.stepper li.on{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
+.stepper li.done{color:var(--text);border-color:var(--ok)}
+.pane{padding:22px 20px 24px;display:grid;gap:18px}
+.pane h3{font-size:1.7rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--text);font:inherit;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--muted)}
+.opt[aria-pressed="true"]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.opt b{font-weight:700}
+.opt small{color:var(--muted);font-size:.88rem}
+.opt .p{color:var(--amber);font-weight:700}
+.opt:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.opts.bds{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bd{padding:0;overflow:hidden}
+.bd img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.bd span{padding:10px 14px 12px;display:grid;gap:2px}
+
+.cal{display:grid;gap:10px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-head b{font-size:1.1rem}
+.cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:1.2rem;cursor:pointer}
+.cal-nav:disabled{opacity:.3;cursor:not-allowed}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-grid .dow{text-align:center;font-size:.78rem;color:var(--muted);font-weight:600}
+.day{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font:600 .95rem var(--body);cursor:pointer;min-height:40px}
+.day:disabled{opacity:.25;cursor:not-allowed;background:transparent}
+.day[aria-pressed="true"]{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slots .opt{text-align:center;padding:12px 8px}
+
+.count{display:flex;align-items:center;gap:14px}
+.count button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel-2);color:var(--text);font-size:1.4rem;cursor:pointer}
+.count output{font:800 2.4rem var(--display);min-width:2ch;text-align:center}
+
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field textarea{font:inherit;color:var(--text);background:var(--panel-2);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--amber);outline:none}
+.err{color:var(--bad);font-size:.9rem}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.sum{position:sticky;top:76px;padding:20px;display:grid;gap:12px}
+.sum h3{font-size:1.5rem}
+.sum dl{margin:0;display:grid;gap:8px}
+.sum dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.sum dt{color:var(--muted);font-size:.92rem}
+.sum dd{margin:0;font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total b{font:800 2.2rem var(--display);color:var(--amber)}
+.note{font-size:.86rem;color:var(--muted)}
+
+.pay{display:grid;gap:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pay .row{display:flex;justify-content:space-between;gap:4px 10px;align-items:center;flex-wrap:wrap}
+.pay .row strong{overflow-wrap:anywhere}
+.pay strong{user-select:all}
+.done-box{text-align:center;display:grid;gap:14px;justify-items:center;padding:28px 20px}
+.done-box .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--amber);font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+
+.todo{background:rgba(242,165,65,.12);border:1px dashed var(--amber);color:var(--amber);border-radius:6px;padding:1px 6px;font-size:.85em;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Beeprography Studio, halaman utama"></a>
+    <a class="btn btn-main" href="#tempah">Tempah slot</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Studio foto di Johor Bahru</h1>
+        <p class="lede">Photoshoot keluarga, pasangan, bayi, maternity dan graduasi di studio Beeprography. Pilih tarikh, masa dan backdrop, kemudian tempah terus di sini.</p>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#5FD49A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jurugambar Beeprography, aktif sejak 2016</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#5FD49A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Semua gambar dihantar dalam Google Drive</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#5FD49A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gambar siap edit dalam <span data-cfg="editDays"></span> hari bekerja</span></li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-main" href="#tempah">Pilih tarikh dan tempah</a>
+          <a class="btn btn-line" href="#hasil">Tengok hasil kerja</a>
+        </div>
+      </div>
+      <div class="hero-pics">
+        <img src="../media/family-studio.jpg" alt="Potret keluarga di studio Beeprography">
+        <img src="../media/kahwin-india-studio.jpg" alt="Potret pasangan di studio" style="object-position:center 25%">
+        <img src="../media/komersial-diva-1.jpg" alt="Sesi foto berlatar merah jambu" style="object-position:60% 30%">
+      </div>
+    </div>
+  </div>
+
+  <section id="hasil">
+    <div class="wrap">
+      <div class="head">
+        <h2>Hasil dari studio kami</h2>
+        <p class="muted">Contoh sesi sebenar di studio Beeprography.</p>
+      </div>
+      <div class="gal">
+        <img class="tall" src="../media/family-studio.jpg" alt="Keluarga berbaju merah jambu" loading="lazy">
+        <img src="../media/family-raya.jpg" alt="Foto raya keluarga" loading="lazy" style="object-position:center 40%">
+        <img src="../media/headshot-korporat.jpg" alt="Headshot korporat" loading="lazy" style="object-position:center 25%">
+        <img class="tall" src="../media/kahwin-india-studio.jpg" alt="Potret pasangan" loading="lazy" style="object-position:center 25%">
+        <img src="../media/komersial-diva-1.jpg" alt="Sesi bersama model" loading="lazy" style="object-position:60% 30%">
+        <img src="../media/produk-amoicocis.jpg" alt="Foto produk" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Cara tempahan</h2>
+        <p class="muted">Empat langkah, dari tempah sampai gambar sampai.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Tempah online</h3><p>Pilih pakej, tarikh, masa dan backdrop di bawah, kemudian bayar deposit.</p></li>
+        <li><h3>Datang ke studio</h3><p>Datang 10 minit awal. Kami bantu susun posing dan pakaian.</p></li>
+        <li><h3>Sesi photoshoot</h3><p>Sesi ikut tempoh pakej. Anda boleh tengok gambar terus dari skrin kamera.</p></li>
+        <li><h3>Terima gambar</h3><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari bekerja.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>Apa yang anda dapat</h2></div>
+      <div class="get">
+        <div><b data-cfg="editedPhotos"></b><span>Gambar siap edit (warna dan kulit dibaiki)</span></div>
+        <div><b>Semua</b><span>Gambar asal diberi dalam Google Drive <span class="todo">sahkan</span></span></div>
+        <div><b data-cfg="editDaysLong"></b><span>Tempoh siap edit</span></div>
+        <div><b>Pilihan</b><span>Backdrop studio ikut tema anda</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pakej">
+    <div class="wrap">
+      <div class="head">
+        <h2>Pakej dan harga</h2>
+        <p class="muted">Harga termasuk sesi studio dan gambar siap edit.</p>
+      </div>
+      <div class="pkgs" id="pkg-list"></div>
+    </div>
+  </section>
+
+  <section id="tempah">
+    <div class="wrap">
+      <div class="head">
+        <h2>Tempah slot</h2>
+        <p class="muted">Slot yang dah ditempah tak boleh dipilih. Tempahan disahkan selepas deposit dibayar.</p>
+      </div>
+      <div class="book">
+        <div class="card">
+          <ol class="stepper" id="stepper"></ol>
+          <div id="panes"></div>
+        </div>
+        <aside class="card sum" aria-label="Ringkasan tempahan">
+          <h3>Ringkasan</h3>
+          <dl id="sum"></dl>
+          <div class="total"><span>Jumlah</span><b id="total">RM —</b></div>
+          <p class="note" id="deposit-note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <div class="head"><h2>Soalan lazim</h2></div>
+      <details><summary>Boleh tukar tarikh selepas tempah?</summary><p>Boleh, maklumkan melalui WhatsApp sekurang-kurangnya 48 jam sebelum slot. Deposit dipindahkan ke tarikh baru. <span class="todo">sahkan polisi</span></p></details>
+      <details><summary>Boleh bawa pakaian sendiri?</summary><p>Boleh. Bawa 1 hingga 2 set pakaian ikut tema backdrop yang dipilih.</p></details>
+      <details><summary>Bila gambar siap?</summary><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari bekerja selepas sesi.</p></details>
+      <details><summary>Lebih orang daripada pakej?</summary><p>Setiap orang tambahan dikenakan <span data-cfg="extraPax"></span>. Jumlah dikira automatik dalam borang tempahan.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Beeprography Studio (Beepro Enterprise), Johor Bahru</span>
+    <span><a href="https://wa.me/60182671012">WhatsApp 018-267 1012</a> · <a href="/">beeprography.com</a></span>
+  </div>
+</footer>
+
+<script>
+/* ======================================================================
+   TETAPAN STUDIO — tukar di sini sahaja
+   price: null = belum ditetapkan (dipaparkan "RM —")
+   ====================================================================== */
+var CONFIG = {
+  whatsapp: "60182671012",
+  editDays: "7",                 // hari bekerja untuk siap edit
+  editedPhotos: "[__]",          // contoh "20" (dipaparkan di "Apa yang anda dapat")
+  deposit: 200,                  // RM
+  extraPaxPrice: null,           // RM setiap orang tambahan
+  openDays: [0,1,2,3,4,5,6],     // 0 = Ahad ... 6 = Sabtu
+  openTime: "10:00", closeTime: "18:00",
+  bookAheadDays: 60,             // berapa hari ke depan boleh tempah
+  minNoticeHours: 24,            // tempahan paling awal dari sekarang
+  // URL Google Apps Script (diisi selepas skrip dipasang). Kosong = tiada semakan slot / tiada simpanan.
+  apiUrl: "",
+  payment: {
+    bank: "[Nama bank]", account: "[No. akaun]", holder: "Beepro Enterprise",
+    duitnowQr: "",               // contoh "../media/duitnow-qr.png"
+    onlineLink: ""               // pautan ToyyibPay / Billplz jika ada
+  }
+};
+var PACKAGES = [
+  {id:"family",  name:"Family",     desc:"Keluarga, sesuai untuk potret raya dan tahunan", mins:60, pax:6, price:null, img:"../media/family-studio.jpg"},
+  {id:"couple",  name:"Couple",     desc:"Pasangan, pre-wedding atau ulang tahun",         mins:45, pax:2, price:null, img:"../media/kahwin-india-studio.jpg", pos:"center 25%"},
+  {id:"baby",    name:"Baby & Kids",desc:"Bayi dan kanak-kanak bersama ibu bapa",          mins:60, pax:4, price:null, img:"../media/family-raya.jpg", pos:"center 40%"},
+  {id:"maternity",name:"Maternity", desc:"Sesi kehamilan, solo atau bersama pasangan",     mins:45, pax:2, price:null, img:"../media/komersial-diva-1.jpg", pos:"60% 30%"},
+  {id:"grad",    name:"Graduation", desc:"Konvokesyen, solo atau bersama keluarga",        mins:30, pax:4, price:null, img:"../media/konvo-kumpulan.jpg", pos:"center 35%"},
+  {id:"solo",    name:"Solo / Headshot", desc:"Potret individu, profil korporat atau LinkedIn", mins:30, pax:1, price:null, img:"../media/headshot-korporat.jpg", pos:"center 25%"}
+];
+var BACKDROPS = [
+  {id:"grey",  name:"Classic Grey", desc:"Tekstur kelabu, sesuai semua tema", img:"../media/family-studio.jpg"},
+  {id:"pink",  name:"Pastel Pink",  desc:"Latar merah jambu ceria",           img:"../media/komersial-diva-2.jpg", pos:"center 20%"},
+  {id:"blue",  name:"Soft Blue",    desc:"Latar biru lembut",                 img:"../media/produk-amoicocis.jpg"},
+  {id:"garden",name:"Garden Set",   desc:"Set bunga dan pokok, gaya raya",    img:"../media/family-raya.jpg", pos:"center 40%"}
+];
+/* ====================================================================== */
+
+(function(){
+  function $(s,r){return (r||document).querySelector(s)}
+  function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs||{}){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k])}if(html!=null)e.innerHTML=html;return e}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function rm(n){return n==null?"RM —":"RM"+Number(n).toLocaleString("ms-MY")}
+  var MS_MONTH=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+  var MS_DOW=["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"];
+  function pad(n){return(n<10?"0":"")+n}
+  function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function niceDate(s){var p=s.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return ["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"][d.getDay()]+", "+d.getDate()+" "+MS_MONTH[d.getMonth()]+" "+d.getFullYear()}
+  function toMin(t){var p=t.split(":");return +p[0]*60+ +p[1]}
+  function fromMin(m){return pad(Math.floor(m/60))+":"+pad(m%60)}
+  function ampm(t){var m=toMin(t),h=Math.floor(m/60),mm=m%60,s=h>=12?"ptg":"pg";var hh=h%12||12;return hh+(mm?":"+pad(mm):"")+" "+s}
+
+  // config text
+  document.querySelectorAll('[data-cfg="editDays"]').forEach(function(n){n.textContent=CONFIG.editDays});
+  document.querySelectorAll('[data-cfg="editDaysLong"]').forEach(function(n){n.textContent=CONFIG.editDays+" hari"});
+  document.querySelectorAll('[data-cfg="editedPhotos"]').forEach(function(n){n.textContent=CONFIG.editedPhotos});
+  document.querySelectorAll('[data-cfg="extraPax"]').forEach(function(n){n.textContent=CONFIG.extraPaxPrice==null?"caj tambahan":rm(CONFIG.extraPaxPrice)});
+
+  // package cards
+  var list=$("#pkg-list");
+  PACKAGES.forEach(function(p){
+    var c=el("article",{class:"pkg"});
+    c.innerHTML='<img src="'+p.img+'" alt="" loading="lazy" style="object-position:'+(p.pos||"center")+'">'+
+      '<div class="in"><h3>'+esc(p.name)+'</h3><span class="price">'+rm(p.price)+'</span>'+
+      '<p class="meta">'+p.mins+' minit · hingga '+p.pax+' orang</p><p class="muted" style="font-size:.95rem">'+esc(p.desc)+'</p>'+
+      '<button class="btn btn-main" type="button" data-pick="'+p.id+'">Tempah pakej ini</button></div>';
+    list.appendChild(c);
+  });
+  list.addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;state.pkg=b.getAttribute("data-pick");state.time=null;go(1);document.getElementById("tempah").scrollIntoView()});
+
+  // state
+  var state={step:0,pkg:null,date:null,time:null,pax:1,bd:null,name:"",phone:"",email:"",notes:"",booked:{},ref:null};
+  var STEPS=["Pakej","Tarikh","Masa","Bilangan","Backdrop","Maklumat","Bayar"];
+  var today=new Date(); today.setHours(0,0,0,0);
+  var view=new Date(today.getFullYear(),today.getMonth(),1);
+
+  function pkg(){return PACKAGES.find(function(p){return p.id===state.pkg})}
+  function totals(){var p=pkg();if(!p||p.price==null)return null;var extra=Math.max(0,state.pax-p.pax);if(extra&&CONFIG.extraPaxPrice==null)return null;return p.price+extra*(CONFIG.extraPaxPrice||0)}
+
+  function renderSum(){
+    var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
+    var rows=[["Pakej",p?p.name:"—"],["Tarikh",state.date?niceDate(state.date):"—"],["Masa",state.time?ampm(state.time)+" ("+(p?p.mins:"")+" minit)":"—"],["Bilangan",state.pax+" orang"],["Backdrop",bd?bd.name:"—"]];
+    if(p&&state.pax>p.pax)rows.push(["Orang tambahan",(state.pax-p.pax)+" × "+rm(CONFIG.extraPaxPrice)]);
+    $("#sum").innerHTML=rows.map(function(r){return"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>"}).join("");
+    var t=totals();$("#total").textContent=rm(t);
+    $("#deposit-note").textContent="Deposit "+rm(CONFIG.deposit)+" untuk sahkan slot. Baki dibayar di studio.";
+  }
+
+  function stepper(){
+    var s=$("#stepper");s.innerHTML="";
+    STEPS.forEach(function(n,i){var li=el("li",{class:i===state.step?"on":(i<state.step?"done":"")},(i+1)+". "+n);s.appendChild(li)});
+    var on=s.querySelector(".on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
+  }
+
+  function navRow(canNext,label){
+    return '<div class="nav">'+(state.step>0?'<button class="btn btn-line" type="button" data-back>Kembali</button>':'<span></span>')+
+      '<button class="btn btn-main" type="button" data-next '+(canNext?"":"disabled")+'>'+(label||"Seterusnya")+'</button></div>';
+  }
+
+  function render(){
+    stepper();renderSum();
+    var P=$("#panes"),h="";
+    var p=pkg();
+    if(state.step===0){
+      h='<h3>Pilih pakej</h3><div class="opts">'+PACKAGES.map(function(x){return '<button type="button" class="opt" data-pkg="'+x.id+'" aria-pressed="'+(state.pkg===x.id)+'"><b>'+esc(x.name)+'</b><small>'+x.mins+' minit · hingga '+x.pax+' orang</small><span class="p">'+rm(x.price)+'</span></button>'}).join("")+'</div>'+navRow(!!state.pkg);
+    }
+    if(state.step===1){
+      var y=view.getFullYear(),m=view.getMonth();
+      var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+      var max=new Date(today);max.setDate(max.getDate()+CONFIG.bookAheadDays);
+      var g='<div class="cal"><div class="cal-head"><button class="cal-nav" type="button" data-mon="-1" aria-label="Bulan sebelum" '+(y===today.getFullYear()&&m===today.getMonth()?"disabled":"")+'>‹</button><b>'+MS_MONTH[m]+" "+y+'</b><button class="cal-nav" type="button" data-mon="1" aria-label="Bulan seterusnya" '+(new Date(y,m+1,1)>max?"disabled":"")+'>›</button></div><div class="cal-grid">';
+      MS_DOW.forEach(function(d){g+='<span class="dow">'+d+'</span>'});
+      for(var i=0;i<first;i++)g+="<span></span>";
+      for(var d=1;d<=days;d++){var dt=new Date(y,m,d),k=iso(dt);var off=dt<today||dt>max||CONFIG.openDays.indexOf(dt.getDay())<0;
+        g+='<button type="button" class="day" data-date="'+k+'" aria-pressed="'+(state.date===k)+'" '+(off?"disabled":"")+' aria-label="'+niceDate(k)+'">'+d+'</button>'}
+      g+="</div></div>";
+      h='<h3>Pilih tarikh</h3>'+g+navRow(!!state.date);
+    }
+    if(state.step===2){
+      var slots=[],len=p?p.mins:60,start=toMin(CONFIG.openTime),end=toMin(CONFIG.closeTime),now=new Date();
+      var taken=state.booked[state.date]||[];
+      for(var t=start;t+len<=end;t+=30){
+        var s=fromMin(t),parts=state.date.split("-");var when=new Date(+parts[0],+parts[1]-1,+parts[2],Math.floor(t/60),t%60);
+        var tooSoon=(when-now)<CONFIG.minNoticeHours*3600000;
+        var clash=taken.some(function(b){var bs=toMin(b.time),be=bs+(b.mins||60);return t<be&&(t+len)>bs});
+        slots.push('<button type="button" class="opt" data-time="'+s+'" aria-pressed="'+(state.time===s)+'" '+((tooSoon||clash)?"disabled":"")+'><b>'+ampm(s)+'</b></button>')}
+      h='<h3>Pilih masa</h3><p class="muted">'+niceDate(state.date)+' · sesi '+len+' minit</p>'+
+        (CONFIG.apiUrl?'':'<p class="note"><span class="todo">Pratonton</span> Semakan slot penuh akan aktif selepas sistem tempahan disambung.</p>')+
+        '<div class="slots">'+slots.join("")+'</div>'+navRow(!!state.time);
+    }
+    if(state.step===3){
+      var extra=p?Math.max(0,state.pax-p.pax):0;
+      h='<h3>Berapa orang?</h3><div class="count"><button type="button" data-pax="-1" aria-label="Kurang">−</button><output aria-live="polite">'+state.pax+'</output><button type="button" data-pax="1" aria-label="Tambah">+</button></div>'+
+        '<p class="muted">Pakej '+esc(p.name)+' termasuk hingga '+p.pax+' orang.'+(extra?' '+extra+' orang tambahan × '+rm(CONFIG.extraPaxPrice)+'.':'')+'</p>'+navRow(state.pax>0);
+    }
+    if(state.step===4){
+      h='<h3>Pilih backdrop</h3><div class="opts bds">'+BACKDROPS.map(function(b){return '<button type="button" class="opt bd" data-bd="'+b.id+'" aria-pressed="'+(state.bd===b.id)+'"><img src="'+b.img+'" alt="" loading="lazy" style="object-position:'+(b.pos||"center")+'"><span><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small></span></button>'}).join("")+'</div>'+navRow(!!state.bd);
+    }
+    if(state.step===5){
+      h='<h3>Maklumat anda</h3><form id="f" novalidate style="display:grid;gap:14px">'+
+        '<div class="field"><label for="f-name">Nama penuh</label><input id="f-name" name="name" autocomplete="name" value="'+esc(state.name)+'" required></div>'+
+        '<div class="field"><label for="f-phone">No. telefon (WhatsApp)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" value="'+esc(state.phone)+'" required></div>'+
+        '<div class="field"><label for="f-email">Emel (untuk pautan gambar)</label><input id="f-email" name="email" type="email" autocomplete="email" value="'+esc(state.email)+'"></div>'+
+        '<div class="field"><label for="f-notes">Catatan (pilihan)</label><textarea id="f-notes" name="notes" placeholder="Tema pakaian, umur bayi, permintaan khas">'+esc(state.notes)+'</textarea></div>'+
+        '<p class="err" id="f-err" hidden></p></form>'+navRow(true,"Semak dan bayar");
+    }
+    if(state.step===6&&!state.ref){
+      var t2=totals(),pay=CONFIG.payment;
+      h='<h3>Bayar deposit</h3><p class="muted">Bayar deposit '+rm(CONFIG.deposit)+' untuk kunci slot anda. Baki '+(t2==null?"":rm(t2-CONFIG.deposit)+" ")+'dibayar di studio.</p>'+
+        '<div class="pay">'+
+          (pay.onlineLink?'<a class="btn btn-main" href="'+esc(pay.onlineLink)+'" target="_blank" rel="noopener">Bayar online (FPX / kad)</a>':'')+
+          (pay.duitnowQr?'<img src="'+esc(pay.duitnowQr)+'" alt="Kod QR DuitNow Beepro Enterprise" style="max-width:240px;justify-self:center;border-radius:8px">':'')+
+          '<div class="row"><span class="muted">Bank</span><strong>'+esc(pay.bank)+'</strong></div>'+
+          '<div class="row"><span class="muted">No. akaun</span><strong>'+esc(pay.account)+'</strong></div>'+
+          '<div class="row"><span class="muted">Nama</span><strong>'+esc(pay.holder)+'</strong></div>'+
+          '<div class="row"><span class="muted">Rujukan</span><strong>'+esc(state.name.split(" ")[0]||"Nama")+' '+state.date+'</strong></div>'+
+        '</div><p class="note">Selepas bayar, tekan butang di bawah. WhatsApp akan dibuka dengan butiran tempahan. Hantar bersama resit bayaran.</p>'+
+        '<p class="err" id="sub-err" hidden></p>'+navRow(true,"Hantar tempahan");
+    }
+    if(state.step===6&&state.ref){
+      h='<div class="done-box"><span class="tick"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0F1A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
+        '<h3>Tempahan dihantar</h3><p>No. tempahan <b>'+esc(state.ref)+'</b>. Slot anda disahkan selepas kami terima resit deposit di WhatsApp.</p>'+
+        '<a class="btn btn-main" id="wa-again" href="'+waLink()+'" target="_blank" rel="noopener">Buka WhatsApp semula</a></div>';
+    }
+    P.innerHTML='<div class="pane">'+h+'</div>';
+  }
+
+  function waLink(){
+    var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd}),t=totals();
+    var msg="Salam Beeprography, saya nak sahkan tempahan studio:\n"+
+      "No. tempahan: "+state.ref+"\nPakej: "+p.name+"\nTarikh: "+niceDate(state.date)+"\nMasa: "+ampm(state.time)+" ("+p.mins+" minit)\n"+
+      "Bilangan: "+state.pax+" orang\nBackdrop: "+bd.name+"\nJumlah: "+rm(t)+"\nNama: "+state.name+"\nTelefon: "+state.phone+
+      (state.notes?"\nCatatan: "+state.notes:"")+"\n\nResit deposit "+rm(CONFIG.deposit)+" saya lampirkan.";
+    return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
+  }
+
+  function go(n){state.step=n;render()}
+
+  function loadBooked(date){
+    if(!CONFIG.apiUrl||state.booked[date])return Promise.resolve();
+    return fetch(CONFIG.apiUrl+"?date="+date).then(function(r){return r.json()}).then(function(j){state.booked[date]=j.bookings||[]}).catch(function(){state.booked[date]=[]});
+  }
+
+  $("#panes").addEventListener("click",function(e){
+    var t=e.target.closest("button,a");if(!t)return;
+    if(t.hasAttribute("data-pkg")){state.pkg=t.getAttribute("data-pkg");state.time=null;render();return}
+    if(t.hasAttribute("data-mon")){view.setMonth(view.getMonth()+ +t.getAttribute("data-mon"));render();return}
+    if(t.hasAttribute("data-date")){state.date=t.getAttribute("data-date");state.time=null;render();return}
+    if(t.hasAttribute("data-time")){state.time=t.getAttribute("data-time");render();return}
+    if(t.hasAttribute("data-pax")){state.pax=Math.max(1,Math.min(20,state.pax+ +t.getAttribute("data-pax")));render();return}
+    if(t.hasAttribute("data-bd")){state.bd=t.getAttribute("data-bd");render();return}
+    if(t.hasAttribute("data-back")){go(state.step-1);return}
+    if(t.hasAttribute("data-next")){
+      if(state.step===1){t.disabled=true;t.textContent="Menyemak slot…";loadBooked(state.date).then(function(){go(2)});return}
+      if(state.step===5){
+        var f=$("#f");state.name=f.name.value.trim();state.phone=f.phone.value.trim();state.email=f.email.value.trim();state.notes=f.notes.value.trim();
+        var err=$("#f-err");
+        if(!state.name||state.phone.replace(/\D/g,"").length<9){err.textContent=!state.name?"Sila isi nama penuh.":"Sila isi nombor telefon yang betul.";err.hidden=false;return}
+        go(6);return}
+      if(state.step===6){submit(t);return}
+      go(state.step+1);
+    }
+  });
+  $("#panes").addEventListener("input",function(e){if(e.target.form&&e.target.form.id==="f"){state[e.target.name]=e.target.value}});
+
+  function submit(btn){
+    state.ref="BPS-"+state.date.replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+    var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
+    var data={ref:state.ref,package:p.name,mins:p.mins,date:state.date,time:state.time,pax:state.pax,backdrop:bd.name,total:totals(),deposit:CONFIG.deposit,name:state.name,phone:state.phone,email:state.email,notes:state.notes};
+    var link=waLink();
+    var win=window.open(link,"_blank");
+    function done(){render();if(!win)location.href=link}
+    if(!CONFIG.apiUrl){done();return}
+    btn.disabled=true;btn.textContent="Menghantar…";
+    fetch(CONFIG.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+      .then(function(r){return r.json()}).then(function(j){
+        if(j&&j.ok===false&&j.reason==="taken"){state.ref=null;state.booked[state.date]=j.bookings||[];state.time=null;go(2);alertBox("Maaf, slot itu baru sahaja ditempah orang lain. Sila pilih masa lain.");return}
+        done()})
+      .catch(function(){done()});
+  }
+  function alertBox(msg){var p=$(".pane");var n=el("p",{class:"err"},esc(msg));p.insertBefore(n,p.children[1])}
+
+  render();
+})();
+</script>
+</body>
+</html>
