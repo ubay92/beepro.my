@@ -118,6 +118,20 @@ section{padding-block:84px}
 .pkg .meta{color:var(--muted);font-size:.9rem}
 .pkg .side{display:grid;gap:10px;justify-items:end}
 .pkg .price{font:400 2.1rem/1 var(--serif)}
+.plist{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px}
+.pl{display:grid;gap:0}
+.pl small{font-size:.78rem;color:var(--muted)}
+.pl b{font:400 1.7rem/1.1 var(--serif)}
+.sub{display:grid;gap:10px}
+.sub>b{font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opts.durs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.durs .opt{text-align:center}
+.opts.durs .opt b{white-space:nowrap;font-size:.95rem}
+.opts.durs .opt{padding:12px 6px}
+.opt.toggle{position:relative;padding-left:48px}
+.opt.toggle::before{content:"";position:absolute;left:16px;top:16px;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);background:var(--white)}
+.opt.toggle[aria-pressed="true"]::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 4px var(--white)}
 .pkg .btn{padding:9px 18px;min-height:42px;font-size:.9rem}
 @media (max-width:640px){.pkg{grid-template-columns:84px minmax(0,1fr);gap:14px}.pkg img{width:84px;height:84px}.pkg .side{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;justify-items:start}}
 
@@ -345,7 +359,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <h2>Apa yang anda <em>dapat</em></h2>
       </div>
       <ul class="get">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b><span data-cfg="editedPhotos"></span> gambar siap edit</b><span>Warna, cahaya dan kulit dibaiki satu per satu</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Gambar siap edit</b><span>Warna, cahaya dan kulit dibaiki satu per satu</span></div></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Semua gambar asal</b><span>Diberi dalam Google Drive <span class="todo">sahkan</span></span></div></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Siap dalam <span data-cfg="editDaysLong"></span></b><span>Selepas sesi, terus ke Google Drive anda</span></div></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Pilihan backdrop</b><span>Pilih latar ikut tema anda semasa tempah</span></div></li>
@@ -359,7 +373,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div class="head">
         <span class="eyebrow">Pakej</span>
         <h2>Pakej dan <em>harga</em></h2>
-        <p class="muted">Harga termasuk sesi studio dan gambar siap edit.</p>
+        <p class="muted">Semua backdrop sama harga, white studio atau abstract. Gambar siap edit dalam <span data-cfg="editDays"></span> hari.</p>
       </div>
       <div class="pkgs" id="pkg-list"></div>
     </div>
@@ -415,7 +429,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <details><summary>Boleh tukar tarikh selepas tempah?</summary><p>Boleh, maklumkan melalui WhatsApp sekurang-kurangnya 48 jam sebelum slot. Deposit dipindahkan ke tarikh baru. <span class="todo">sahkan polisi</span></p></details>
       <details><summary>Boleh bawa pakaian sendiri?</summary><p>Boleh. Bawa 1 hingga 2 set pakaian ikut tema backdrop yang dipilih.</p></details>
       <details><summary>Bila gambar siap?</summary><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari selepas sesi.</p></details>
-      <details><summary>Lebih orang daripada pakej?</summary><p>Setiap orang tambahan dikenakan <span data-cfg="extraPax"></span>. Jumlah dikira automatik dalam borang tempahan.</p></details>
+      <details><summary>Berapa ramai boleh masuk satu sesi?</summary><p>Sesi studio boleh hingga 10 orang. Harga ikut tempoh sesi, tak kira bilangan orang.</p></details>
+      <details><summary>Macam mana harga produk dikira?</summary><p>RM100 untuk setiap produk, termasuk makanan. Kalau satu produk ada 3 variasi atau lebih (contoh perisa atau warna), anda dapat diskaun RM50. Contoh 3 variasi RM250, 5 variasi RM450.</p></details>
     </div>
   </section>
 </main>
@@ -445,8 +460,12 @@ var CONFIG = {
   mapQuery: "Beeprography Studio Johor Bahru",   // atau alamat penuh / koordinat "1.4927,103.7414"
   editDays: "3",                 // hari untuk siap edit
   editedPhotos: "[__]",          // contoh "20" (dipaparkan di "Apa yang anda dapat")
-  deposit: 200,                  // RM
-  extraPaxPrice: null,           // RM setiap orang tambahan
+  // HARGA
+  sessions: [{mins:30,price:200,label:"30 minit"},{mins:60,price:350,label:"1 jam"},{mins:120,price:650,label:"2 jam"}],
+  maxPax: 10,                    // had orang untuk sesi studio
+  corporate: {price:100, photos:5, mins:30},          // corporate solo: 1 orang, 5 gambar
+  product: {price:100, variantDiscount:50, variantMin:3, mins:60},  // RM100 seproduk; variasi produk sama (3+) diskaun RM50
+  deposit: 200,                  // bayaran awal maksimum; kalau jumlah kurang, bayar penuh
   print8r: {price:30, pcs:2},    // tambahan cetak 8R segera: RM30 untuk 2 keping
   openDays: [0,1,2,3,4,5,6],     // 0 = Ahad ... 6 = Sabtu
   openTime: "12:00", closeTime: "20:00",
@@ -461,12 +480,11 @@ var CONFIG = {
   }
 };
 var PACKAGES = [
-  {id:"family",  name:"Family",      desc:"Potret keluarga di studio",                      mins:60, pax:6, price:null, img:"../media/family-studio.jpg"},
-  {id:"couple",  name:"Couple",      desc:"Pasangan, pre-wedding atau ulang tahun",         mins:45, pax:2, price:null, img:"../media/kahwin-india-studio.jpg", pos:"center 25%"},
-  {id:"convo",   name:"Convo",       desc:"Konvokesyen, solo atau bersama keluarga",        mins:30, pax:4, price:null, img:"../media/konvo-library-3.jpg", pos:"center 45%"},
-  {id:"corporate",name:"Corporate",  desc:"Headshot korporat, profil syarikat atau LinkedIn", mins:30, pax:1, price:null, img:"../media/korporat-putih-1.jpg", pos:"center 20%"},
-  {id:"komersial",name:"Fashion & Produk", desc:"Photoshoot fashion, produk dan e-dagang untuk jenama anda", mins:120, pax:4, price:null, img:"../media/komersial-maklurve-5.jpg", pos:"center 40%"}
+  {id:"sesi",      kind:"session",   name:"Sesi Studio",      desc:"Family, couple, convo, fashion atau kumpulan. Hingga 10 orang, semua backdrop.", img:"../media/konvo-library-3.jpg", pos:"center 45%"},
+  {id:"corporate", kind:"corporate", name:"Corporate Solo",   desc:"1 orang, 5 gambar siap edit (5 pose). White studio atau abstract.", img:"../media/korporat-putih-1.jpg", pos:"center 20%"},
+  {id:"produk",    kind:"product",   name:"Produk & Makanan", desc:"RM100 seproduk. Satu produk dengan 3 variasi atau lebih, diskaun RM50.", img:"../media/produk-nasi.jpg", pos:"center"}
 ];
+var SESSION_TYPES = ["Family","Couple","Convo","Fashion","Kumpulan","Lain-lain"];
 var BACKDROPS = [
   {id:"white",  name:"White Studio", desc:"Latar putih bersih, gaya moden, korporat dan fashion", img:"../media/korporat-putih-2.jpg", pos:"center 35%"},
   {id:"grey",   name:"Grey Texture", desc:"Tekstur kelabu klasik, sesuai semua tema",     img:"../media/studio-korporat-2.jpg", pos:"center 25%"},
@@ -494,38 +512,55 @@ var BACKDROPS = [
   document.querySelectorAll('[data-cfg="editDays"]').forEach(function(n){n.textContent=CONFIG.editDays});
   document.querySelectorAll('[data-cfg="editDaysLong"]').forEach(function(n){n.textContent=CONFIG.editDays+" hari"});
   document.querySelectorAll('[data-cfg="editedPhotos"]').forEach(function(n){n.textContent=CONFIG.editedPhotos});
-  document.querySelectorAll('[data-cfg="extraPax"]').forEach(function(n){n.textContent=CONFIG.extraPaxPrice==null?"caj tambahan":rm(CONFIG.extraPaxPrice)});
 
   // package cards
+  function priceLines(p){
+    if(p.kind==="session")return CONFIG.sessions.map(function(d){return '<span class="pl"><small>'+d.label+'</small><b>'+rm(d.price)+'</b></span>'}).join("");
+    if(p.kind==="corporate")return '<span class="pl"><small>'+CONFIG.corporate.photos+' gambar</small><b>'+rm(CONFIG.corporate.price)+'</b></span>';
+    var c=CONFIG.product;return '<span class="pl"><small>1 produk</small><b>'+rm(c.price)+'</b></span><span class="pl"><small>1 produk, 3 variasi</small><b>'+rm(3*c.price-c.variantDiscount)+'</b></span><span class="pl"><small>1 produk, 5 variasi</small><b>'+rm(5*c.price-c.variantDiscount)+'</b></span>';
+  }
   var list=$("#pkg-list");
   PACKAGES.forEach(function(p){
     var c=el("article",{class:"pkg"});
     c.innerHTML='<img src="'+p.img+'" alt="" loading="lazy" style="object-position:'+(p.pos||"center")+'">'+
-      '<div class="in"><h3>'+esc(p.name)+'</h3><p class="muted" style="font-size:.95rem">'+esc(p.desc)+'</p>'+
-      '<p class="meta">'+p.mins+' minit · hingga '+p.pax+' orang</p></div>'+
-      '<div class="side"><span class="price">'+rm(p.price)+'</span><button class="btn btn-main" type="button" data-pick="'+p.id+'">Tempah</button></div>';
+      '<div class="in"><h3>'+esc(p.name)+'</h3><p class="muted" style="font-size:.95rem">'+esc(p.desc)+'</p><div class="plist">'+priceLines(p)+'</div></div>'+
+      '<div class="side"><button class="btn btn-main" type="button" data-pick="'+p.id+'">Tempah</button></div>';
     list.appendChild(c);
   });
-  list.addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;state.pkg=b.getAttribute("data-pick");state.time=null;go(1);document.getElementById("tempah").scrollIntoView()});
+  list.addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;state.pkg=b.getAttribute("data-pick");state.time=null;go(pkg().kind==="session"?0:1);document.getElementById("tempah").scrollIntoView()});
 
   // state
-  var state={step:0,pkg:null,date:null,time:null,pax:1,prints:0,bd:null,name:"",phone:"",email:"",notes:"",booked:{},ref:null};
+  var state={step:0,pkg:null,date:null,time:null,pax:1,prints:0,dur:30,stype:null,products:1,same:false,bd:null,name:"",phone:"",email:"",notes:"",booked:{},ref:null};
   var STEPS=["Pakej","Tarikh","Masa","Bilangan","Backdrop","Maklumat","Bayar"];
   var today=new Date(); today.setHours(0,0,0,0);
   var view=new Date(today.getFullYear(),today.getMonth(),1);
 
   function pkg(){return PACKAGES.find(function(p){return p.id===state.pkg})}
   function printCost(){return state.prints*CONFIG.print8r.price}
-  function totals(){var p=pkg();if(!p||p.price==null)return null;var extra=Math.max(0,state.pax-p.pax);if(extra&&CONFIG.extraPaxPrice==null)return null;return p.price+extra*(CONFIG.extraPaxPrice||0)+printCost()}
+  function kind(){var p=pkg();return p?p.kind:null}
+  function slotMins(){var k=kind();return k==="session"?state.dur:k==="corporate"?CONFIG.corporate.mins:CONFIG.product.mins}
+  function durLabel(){var d=CONFIG.sessions.find(function(x){return x.mins===state.dur});return d?d.label:""}
+  function prodDiscount(){var c=CONFIG.product;return(state.same&&state.products>=c.variantMin)?c.variantDiscount:0}
+  function baseCost(){var k=kind();if(!k)return null;
+    if(k==="session"){var d=CONFIG.sessions.find(function(x){return x.mins===state.dur});return d?d.price:null}
+    if(k==="corporate")return CONFIG.corporate.price;
+    return state.products*CONFIG.product.price-prodDiscount()}
+  function totals(){var b=baseCost();return b==null?null:b+(kind()==="product"?0:printCost())}
+  function depositOf(t){return t==null?null:Math.min(CONFIG.deposit,t)}
+  function pkgLabel(){var p=pkg();if(!p)return"—";var k=p.kind;
+    if(k==="session")return p.name+(state.stype?" · "+state.stype:"")+" · "+durLabel();
+    if(k==="corporate")return p.name+" · "+CONFIG.corporate.photos+" gambar";
+    return p.name}
+  function countLabel(){return kind()==="product"?state.products+" produk"+(state.same?" (variasi sama)":""):(kind()==="corporate"?"1 orang":state.pax+" orang")}
 
   function renderSum(){
     var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
-    var rows=[["Pakej",p?p.name:"—"],["Tarikh",state.date?niceDate(state.date):"—"],["Masa",state.time?ampm(state.time)+" ("+(p?p.mins:"")+" minit)":"—"],["Bilangan",state.pax+" orang"],["Backdrop",bd?bd.name:"—"]];
-    if(p&&state.pax>p.pax)rows.push(["Orang tambahan",(state.pax-p.pax)+" × "+rm(CONFIG.extraPaxPrice)]);
-    if(state.prints)rows.push(["Cetak 8R segera",(state.prints*CONFIG.print8r.pcs)+" keping · "+rm(printCost())]);
+    var rows=[["Pakej",pkgLabel()],["Tarikh",state.date?niceDate(state.date):"—"],["Masa",state.time?ampm(state.time)+" ("+slotMins()+" minit)":"—"],["Bilangan",p?countLabel():"—"],["Backdrop",bd?bd.name:"—"]];
+    if(kind()==="product"&&prodDiscount())rows.push(["Diskaun variasi","−"+rm(prodDiscount())]);
+    if(state.prints&&kind()!=="product")rows.push(["Cetak 8R segera",(state.prints*CONFIG.print8r.pcs)+" keping · "+rm(printCost())]);
     $("#sum").innerHTML=rows.map(function(r){return"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>"}).join("");
     var t=totals();$("#total").textContent=rm(t);
-    $("#deposit-note").textContent="Deposit "+rm(CONFIG.deposit)+" untuk sahkan slot. Baki dibayar di studio.";
+    var dp=depositOf(t);$("#deposit-note").textContent=t==null?"":dp>=t?"Bayar penuh "+rm(t)+" untuk sahkan slot.":"Bayar deposit "+rm(dp)+" untuk sahkan slot. Baki "+rm(t-dp)+" dibayar di studio.";
   }
 
   function stepper(){
@@ -543,7 +578,13 @@ var BACKDROPS = [
     var P=$("#panes"),h="";
     var p=pkg();
     if(state.step===0){
-      h='<h3>Pilih pakej</h3><div class="opts">'+PACKAGES.map(function(x){return '<button type="button" class="opt" data-pkg="'+x.id+'" aria-pressed="'+(state.pkg===x.id)+'"><b>'+esc(x.name)+'</b><small>'+x.mins+' minit · hingga '+x.pax+' orang</small><span class="p">'+rm(x.price)+'</span></button>'}).join("")+'</div>'+navRow(!!state.pkg);
+      var from={session:"dari "+rm(CONFIG.sessions[0].price),corporate:rm(CONFIG.corporate.price),product:rm(CONFIG.product.price)+" / produk"};
+      h='<h3>Pilih pakej</h3><div class="opts">'+PACKAGES.map(function(x){return '<button type="button" class="opt" data-pkg="'+x.id+'" aria-pressed="'+(state.pkg===x.id)+'"><b>'+esc(x.name)+'</b><small>'+esc(x.desc)+'</small><span class="p">'+from[x.kind]+'</span></button>'}).join("")+'</div>';
+      if(kind()==="session"){
+        h+='<div class="sub"><b>Jenis sesi</b><div class="chips">'+SESSION_TYPES.map(function(t){return '<button type="button" class="chip" data-stype="'+t+'" aria-pressed="'+(state.stype===t)+'">'+t+'</button>'}).join("")+'</div></div>'+
+           '<div class="sub"><b>Tempoh sesi</b><div class="opts durs">'+CONFIG.sessions.map(function(d){return '<button type="button" class="opt" data-dur="'+d.mins+'" aria-pressed="'+(state.dur===d.mins)+'"><b>'+d.label+'</b><span class="p">'+rm(d.price)+'</span></button>'}).join("")+'</div></div>';
+      }
+      h+=navRow(!!state.pkg&&(kind()!=="session"||!!state.stype));
     }
     if(state.step===1){
       var y=view.getFullYear(),m=view.getMonth();
@@ -558,7 +599,7 @@ var BACKDROPS = [
       h='<h3>Pilih tarikh</h3>'+g+navRow(!!state.date);
     }
     if(state.step===2){
-      var slots=[],len=p?p.mins:60,start=toMin(CONFIG.openTime),end=toMin(CONFIG.closeTime),now=new Date();
+      var slots=[],len=slotMins(),start=toMin(CONFIG.openTime),end=toMin(CONFIG.closeTime),now=new Date();
       var taken=state.booked[state.date]||[];
       for(var t=start;t+len<=end;t+=30){
         var s=fromMin(t),parts=state.date.split("-");var when=new Date(+parts[0],+parts[1]-1,+parts[2],Math.floor(t/60),t%60);
@@ -570,11 +611,19 @@ var BACKDROPS = [
         '<div class="slots">'+slots.join("")+'</div>'+navRow(!!state.time);
     }
     if(state.step===3){
-      var extra=p?Math.max(0,state.pax-p.pax):0;
-      h='<h3>Berapa orang?</h3><div class="count"><button type="button" data-pax="-1" aria-label="Kurang">−</button><output aria-live="polite">'+state.pax+'</output><button type="button" data-pax="1" aria-label="Tambah">+</button></div>'+
-        '<p class="muted">Pakej '+esc(p.name)+' termasuk hingga '+p.pax+' orang.'+(extra?' '+extra+' orang tambahan × '+rm(CONFIG.extraPaxPrice)+'.':'')+'</p>'+
-        '<div class="addon"><div><b>Tambah cetak 8R segera</b><small>'+CONFIG.print8r.pcs+' keping '+rm(CONFIG.print8r.price)+', siap dicetak di studio</small></div>'+
-        '<div class="count sm"><button type="button" data-prints="-1" aria-label="Kurang set cetakan">−</button><output aria-live="polite">'+(state.prints*CONFIG.print8r.pcs)+'</output><button type="button" data-prints="1" aria-label="Tambah set cetakan">+</button></div></div>'+navRow(state.pax>0);
+      var addon='<div class="addon"><div><b>Tambah cetak 8R segera</b><small>'+CONFIG.print8r.pcs+' keping '+rm(CONFIG.print8r.price)+', siap dicetak di studio</small></div>'+
+        '<div class="count sm"><button type="button" data-prints="-1" aria-label="Kurang cetakan">−</button><output aria-live="polite">'+(state.prints*CONFIG.print8r.pcs)+'</output><button type="button" data-prints="1" aria-label="Tambah cetakan">+</button></div></div>';
+      if(kind()==="product"){
+        var c=CONFIG.product;
+        h='<h3>Berapa produk?</h3><div class="count"><button type="button" data-products="-1" aria-label="Kurang">−</button><output aria-live="polite">'+state.products+'</output><button type="button" data-products="1" aria-label="Tambah">+</button></div>'+
+          '<p class="muted">'+rm(c.price)+' setiap produk. Termasuk makanan.</p>'+
+          '<button type="button" class="opt toggle" data-same aria-pressed="'+state.same+'"><b>Semua ialah variasi produk yang sama</b><small>Contoh 1 produk dengan 3 perisa atau warna. '+c.variantMin+' variasi ke atas dapat diskaun '+rm(c.variantDiscount)+'.</small></button>'+navRow(state.products>0);
+      }else if(kind()==="corporate"){
+        h='<h3>Corporate Solo</h3><p class="muted">1 orang, '+CONFIG.corporate.photos+' gambar siap edit dengan 5 pose. Pilih white studio atau backdrop abstract di langkah seterusnya.</p>'+addon+navRow(true);
+      }else{
+        h='<h3>Berapa orang?</h3><div class="count"><button type="button" data-pax="-1" aria-label="Kurang">−</button><output aria-live="polite">'+state.pax+'</output><button type="button" data-pax="1" aria-label="Tambah">+</button></div>'+
+          '<p class="muted">Hingga '+CONFIG.maxPax+' orang. Harga ikut tempoh sesi, tak kira bilangan orang.</p>'+addon+navRow(state.pax>0);
+      }
     }
     if(state.step===4){
       h='<h3>Pilih backdrop</h3><div class="opts bds">'+BACKDROPS.map(function(b){return '<button type="button" class="opt bd" data-bd="'+b.id+'" aria-pressed="'+(state.bd===b.id)+'">'+(b.img?'<img src="'+b.img+'" alt="" loading="lazy" style="object-position:'+(b.pos||"center")+'">':'<i class="sw" style="background:'+b.color+'"></i>')+'<span><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small></span></button>'}).join("")+'</div>'+navRow(!!state.bd);
@@ -588,8 +637,8 @@ var BACKDROPS = [
         '<p class="err" id="f-err" hidden></p></form>'+navRow(true,"Semak dan bayar");
     }
     if(state.step===6&&!state.ref){
-      var t2=totals(),pay=CONFIG.payment;
-      h='<h3>Bayar deposit</h3><p class="muted">Bayar deposit '+rm(CONFIG.deposit)+' untuk kunci slot anda. Baki '+(t2==null?"":rm(t2-CONFIG.deposit)+" ")+'dibayar di studio.</p>'+
+      var t2=totals(),d2=depositOf(t2),pay=CONFIG.payment;
+      h='<h3>Bayaran</h3><p class="muted">'+(d2>=t2?'Bayar penuh '+rm(t2)+' untuk kunci slot anda.':'Bayar deposit '+rm(d2)+' untuk kunci slot anda. Baki '+rm(t2-d2)+' dibayar di studio.')+'</p>'+
         '<div class="pay">'+
           (pay.onlineLink?'<a class="btn btn-main" href="'+esc(pay.onlineLink)+'" target="_blank" rel="noopener">Bayar online (FPX / kad)</a>':'')+
           (pay.duitnowQr?'<img src="'+esc(pay.duitnowQr)+'" alt="Kod QR DuitNow Beepro Enterprise" style="max-width:240px;justify-self:center;border-radius:8px">':'')+
@@ -602,7 +651,7 @@ var BACKDROPS = [
     }
     if(state.step===6&&state.ref){
       h='<div class="done-box"><span class="tick"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0F1A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
-        '<h3>Tempahan dihantar</h3><p>No. tempahan <b>'+esc(state.ref)+'</b>. Slot anda disahkan selepas kami terima resit deposit di WhatsApp.</p>'+
+        '<h3>Tempahan dihantar</h3><p>No. tempahan <b>'+esc(state.ref)+'</b>. Slot anda disahkan selepas kami terima resit bayaran di WhatsApp.</p>'+
         '<a class="btn btn-main" id="wa-again" href="'+waLink()+'" target="_blank" rel="noopener">Buka WhatsApp semula</a></div>';
     }
     var no=(state.step===6&&state.ref)?'':'<p class="step-no">Langkah '+(state.step+1)+' daripada '+STEPS.length+'</p>';
@@ -612,9 +661,9 @@ var BACKDROPS = [
   function waLink(){
     var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd}),t=totals();
     var msg="Salam Beeprography, saya nak sahkan tempahan studio:\n"+
-      "No. tempahan: "+state.ref+"\nPakej: "+p.name+"\nTarikh: "+niceDate(state.date)+"\nMasa: "+ampm(state.time)+" ("+p.mins+" minit)\n"+
-      "Bilangan: "+state.pax+" orang\nBackdrop: "+bd.name+(state.prints?"\nCetak 8R segera: "+(state.prints*CONFIG.print8r.pcs)+" keping ("+rm(printCost())+")":"")+"\nJumlah: "+rm(t)+"\nNama: "+state.name+"\nTelefon: "+state.phone+
-      (state.notes?"\nCatatan: "+state.notes:"")+"\n\nResit deposit "+rm(CONFIG.deposit)+" saya lampirkan.";
+      "No. tempahan: "+state.ref+"\nPakej: "+pkgLabel()+"\nTarikh: "+niceDate(state.date)+"\nMasa: "+ampm(state.time)+" ("+slotMins()+" minit)\n"+
+      "Bilangan: "+countLabel()+"\nBackdrop: "+bd.name+(state.prints&&kind()!=="product"?"\nCetak 8R segera: "+(state.prints*CONFIG.print8r.pcs)+" keping ("+rm(printCost())+")":"")+"\nJumlah: "+rm(t)+"\nNama: "+state.name+"\nTelefon: "+state.phone+
+      (state.notes?"\nCatatan: "+state.notes:"")+"\n\nResit bayaran "+rm(depositOf(t))+" saya lampirkan.";
     return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
   }
 
@@ -627,12 +676,16 @@ var BACKDROPS = [
 
   $("#panes").addEventListener("click",function(e){
     var t=e.target.closest("button,a");if(!t)return;
-    if(t.hasAttribute("data-pkg")){state.pkg=t.getAttribute("data-pkg");state.time=null;render();return}
+    if(t.hasAttribute("data-pkg")){state.pkg=t.getAttribute("data-pkg");state.time=null;if(kind()==="corporate")state.pax=1;render();return}
+    if(t.hasAttribute("data-stype")){state.stype=t.getAttribute("data-stype");render();return}
+    if(t.hasAttribute("data-dur")){state.dur=+t.getAttribute("data-dur");state.time=null;render();return}
+    if(t.hasAttribute("data-products")){state.products=Math.max(1,Math.min(30,state.products+ +t.getAttribute("data-products")));render();return}
+    if(t.hasAttribute("data-same")){state.same=!state.same;render();return}
     if(t.hasAttribute("data-mon")){view.setMonth(view.getMonth()+ +t.getAttribute("data-mon"));render();return}
     if(t.hasAttribute("data-date")){state.date=t.getAttribute("data-date");state.time=null;render();return}
     if(t.hasAttribute("data-time")){state.time=t.getAttribute("data-time");render();return}
     if(t.hasAttribute("data-prints")){state.prints=Math.max(0,Math.min(10,state.prints+ +t.getAttribute("data-prints")));render();return}
-    if(t.hasAttribute("data-pax")){state.pax=Math.max(1,Math.min(20,state.pax+ +t.getAttribute("data-pax")));render();return}
+    if(t.hasAttribute("data-pax")){state.pax=Math.max(1,Math.min(CONFIG.maxPax,state.pax+ +t.getAttribute("data-pax")));render();return}
     if(t.hasAttribute("data-bd")){state.bd=t.getAttribute("data-bd");render();return}
     if(t.hasAttribute("data-back")){go(state.step-1);return}
     if(t.hasAttribute("data-next")){
@@ -651,7 +704,7 @@ var BACKDROPS = [
   function submit(btn){
     state.ref="BPS-"+state.date.replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
     var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
-    var data={ref:state.ref,package:p.name,mins:p.mins,date:state.date,time:state.time,pax:state.pax,prints8r:state.prints*CONFIG.print8r.pcs,backdrop:bd.name,total:totals(),deposit:CONFIG.deposit,name:state.name,phone:state.phone,email:state.email,notes:state.notes};
+    var data={ref:state.ref,package:pkgLabel(),mins:slotMins(),date:state.date,time:state.time,pax:kind()==="product"?0:state.pax,products:kind()==="product"?state.products:0,prints8r:kind()==="product"?0:state.prints*CONFIG.print8r.pcs,backdrop:bd.name,total:totals(),deposit:depositOf(totals()),name:state.name,phone:state.phone,email:state.email,notes:state.notes};
     var link=waLink();
     var win=window.open(link,"_blank");
     function done(){render();if(!win)location.href=link}
