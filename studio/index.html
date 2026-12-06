@@ -435,14 +435,14 @@ var CONFIG = {
   whatsapp: "60182671012",
   phone: "+60182671012",
   address: "No. 20, Jalan Padi 1, Bandar Baru Uda, 81200 Johor Bahru",
-  hours: "Buka setiap hari, 10 pagi hingga 6 petang (dengan temujanji)",
+  hours: "Buka setiap hari, 12 tengah hari hingga 8 malam",
   mapQuery: "Beeprography Studio Johor Bahru",   // atau alamat penuh / koordinat "1.4927,103.7414"
   editDays: "7",                 // hari bekerja untuk siap edit
   editedPhotos: "[__]",          // contoh "20" (dipaparkan di "Apa yang anda dapat")
   deposit: 200,                  // RM
   extraPaxPrice: null,           // RM setiap orang tambahan
   openDays: [0,1,2,3,4,5,6],     // 0 = Ahad ... 6 = Sabtu
-  openTime: "10:00", closeTime: "18:00",
+  openTime: "12:00", closeTime: "20:00",
   bookAheadDays: 60,             // berapa hari ke depan boleh tempah
   minNoticeHours: 24,            // tempahan paling awal dari sekarang
   // URL Google Apps Script (diisi selepas skrip dipasang). Kosong = tiada semakan slot / tiada simpanan.
@@ -481,7 +481,7 @@ var BACKDROPS = [
   function niceDate(s){var p=s.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);return ["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"][d.getDay()]+", "+d.getDate()+" "+MS_MONTH[d.getMonth()]+" "+d.getFullYear()}
   function toMin(t){var p=t.split(":");return +p[0]*60+ +p[1]}
   function fromMin(m){return pad(Math.floor(m/60))+":"+pad(m%60)}
-  function ampm(t){var m=toMin(t),h=Math.floor(m/60),mm=m%60,s=h>=12?"ptg":"pg";var hh=h%12||12;return hh+(mm?":"+pad(mm):"")+" "+s}
+  function ampm(t){var m=toMin(t),h=Math.floor(m/60),mm=m%60,s=h<12?"pagi":h<13?"tengah hari":h<19?"petang":"malam";var hh=h%12||12;return hh+(mm?":"+pad(mm):"")+" "+s}
 
   // config text
   document.querySelectorAll('[data-cfg="editDays"]').forEach(function(n){n.textContent=CONFIG.editDays});
