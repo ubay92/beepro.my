@@ -160,13 +160,18 @@ section{padding-block:84px}
 .day:disabled{opacity:.3;cursor:not-allowed;background:transparent;border-color:transparent}
 .day[aria-pressed="true"]{background:var(--ink);color:var(--white)}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.slots .opt{text-align:center;padding:12px 8px;border-radius:999px}
+.slots .opt{text-align:center;padding:10px 6px;border-radius:14px;gap:0}
+.slots .opt b{font-size:1.05rem}
+.slots .opt small{font-size:.78rem}
 
 .count{display:flex;align-items:center;gap:18px}
 .count button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--ink);font-size:1.4rem;cursor:pointer}
 .count button:hover{border-color:var(--ink)}
 .count output{font:400 3.4rem/1 var(--serif);min-width:2ch;text-align:center}
 
+.addon{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:14px 16px}
+.addon small{display:block;color:var(--muted);font-size:.86rem}
+.count.sm{gap:12px}.count.sm button{width:42px;height:42px;font-size:1.2rem}.count.sm output{font-size:2rem}
 .field{display:grid;gap:6px}
 .field label{font-weight:600;font-size:.92rem}
 .field input,.field textarea{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
@@ -257,7 +262,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div class="facts">
         <div><b>2016</b><span>Aktif sejak</span></div>
         <div><b data-cfg="editDaysLong"></b><span>Gambar siap edit</span></div>
-        <div><b data-cfg="editedPhotos"></b><span>Gambar edit</span></div>
+        <div><b>8R</b><span>Cetak segera di studio</span></div>
         <div><b>Online</b><span>Tempah dan bayar</span></div>
       </div>
     </div>
@@ -328,7 +333,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <li><h3>Tempah online</h3><p>Pilih pakej, tarikh, masa dan backdrop di bawah, kemudian bayar deposit.</p></li>
         <li><h3>Datang ke studio</h3><p>Datang 10 minit awal. Kami bantu susun posing dan pakaian.</p></li>
         <li><h3>Sesi photoshoot</h3><p>Sesi ikut tempoh pakej. Anda boleh tengok gambar terus dari skrin kamera.</p></li>
-        <li><h3>Terima gambar</h3><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari bekerja.</p></li>
+        <li><h3>Terima gambar</h3><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari selepas sesi.</p></li>
       </ol>
     </div>
   </section>
@@ -342,8 +347,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <ul class="get">
         <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b><span data-cfg="editedPhotos"></span> gambar siap edit</b><span>Warna, cahaya dan kulit dibaiki satu per satu</span></div></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Semua gambar asal</b><span>Diberi dalam Google Drive <span class="todo">sahkan</span></span></div></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Siap dalam <span data-cfg="editDaysLong"></span></b><span>Hari bekerja selepas sesi</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Siap dalam <span data-cfg="editDaysLong"></span></b><span>Selepas sesi, terus ke Google Drive anda</span></div></li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Pilihan backdrop</b><span>Pilih latar ikut tema anda semasa tempah</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#A8743F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Cetak 8R segera</b><span>Tambahan 2 keping 8R hanya RM30, siap dicetak sebelum anda balik</span></div></li>
       </ul>
     </div>
   </section>
@@ -408,7 +414,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div class="head center"><span class="eyebrow">FAQ</span><h2>Soalan <em>lazim</em></h2></div>
       <details><summary>Boleh tukar tarikh selepas tempah?</summary><p>Boleh, maklumkan melalui WhatsApp sekurang-kurangnya 48 jam sebelum slot. Deposit dipindahkan ke tarikh baru. <span class="todo">sahkan polisi</span></p></details>
       <details><summary>Boleh bawa pakaian sendiri?</summary><p>Boleh. Bawa 1 hingga 2 set pakaian ikut tema backdrop yang dipilih.</p></details>
-      <details><summary>Bila gambar siap?</summary><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari bekerja selepas sesi.</p></details>
+      <details><summary>Bila gambar siap?</summary><p>Gambar siap edit dihantar melalui Google Drive dalam <span data-cfg="editDays"></span> hari selepas sesi.</p></details>
       <details><summary>Lebih orang daripada pakej?</summary><p>Setiap orang tambahan dikenakan <span data-cfg="extraPax"></span>. Jumlah dikira automatik dalam borang tempahan.</p></details>
     </div>
   </section>
@@ -437,10 +443,11 @@ var CONFIG = {
   address: "No. 20, Jalan Padi 1, Bandar Baru Uda, 81200 Johor Bahru",
   hours: "Buka setiap hari, 12 tengah hari hingga 8 malam",
   mapQuery: "Beeprography Studio Johor Bahru",   // atau alamat penuh / koordinat "1.4927,103.7414"
-  editDays: "7",                 // hari bekerja untuk siap edit
+  editDays: "3",                 // hari untuk siap edit
   editedPhotos: "[__]",          // contoh "20" (dipaparkan di "Apa yang anda dapat")
   deposit: 200,                  // RM
   extraPaxPrice: null,           // RM setiap orang tambahan
+  print8r: {price:30, pcs:2},    // tambahan cetak 8R segera: RM30 untuk 2 keping
   openDays: [0,1,2,3,4,5,6],     // 0 = Ahad ... 6 = Sabtu
   openTime: "12:00", closeTime: "20:00",
   bookAheadDays: 60,             // berapa hari ke depan boleh tempah
@@ -502,18 +509,20 @@ var BACKDROPS = [
   list.addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(!b)return;state.pkg=b.getAttribute("data-pick");state.time=null;go(1);document.getElementById("tempah").scrollIntoView()});
 
   // state
-  var state={step:0,pkg:null,date:null,time:null,pax:1,bd:null,name:"",phone:"",email:"",notes:"",booked:{},ref:null};
+  var state={step:0,pkg:null,date:null,time:null,pax:1,prints:0,bd:null,name:"",phone:"",email:"",notes:"",booked:{},ref:null};
   var STEPS=["Pakej","Tarikh","Masa","Bilangan","Backdrop","Maklumat","Bayar"];
   var today=new Date(); today.setHours(0,0,0,0);
   var view=new Date(today.getFullYear(),today.getMonth(),1);
 
   function pkg(){return PACKAGES.find(function(p){return p.id===state.pkg})}
-  function totals(){var p=pkg();if(!p||p.price==null)return null;var extra=Math.max(0,state.pax-p.pax);if(extra&&CONFIG.extraPaxPrice==null)return null;return p.price+extra*(CONFIG.extraPaxPrice||0)}
+  function printCost(){return state.prints*CONFIG.print8r.price}
+  function totals(){var p=pkg();if(!p||p.price==null)return null;var extra=Math.max(0,state.pax-p.pax);if(extra&&CONFIG.extraPaxPrice==null)return null;return p.price+extra*(CONFIG.extraPaxPrice||0)+printCost()}
 
   function renderSum(){
     var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
     var rows=[["Pakej",p?p.name:"—"],["Tarikh",state.date?niceDate(state.date):"—"],["Masa",state.time?ampm(state.time)+" ("+(p?p.mins:"")+" minit)":"—"],["Bilangan",state.pax+" orang"],["Backdrop",bd?bd.name:"—"]];
     if(p&&state.pax>p.pax)rows.push(["Orang tambahan",(state.pax-p.pax)+" × "+rm(CONFIG.extraPaxPrice)]);
+    if(state.prints)rows.push(["Cetak 8R segera",(state.prints*CONFIG.print8r.pcs)+" keping · "+rm(printCost())]);
     $("#sum").innerHTML=rows.map(function(r){return"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>"}).join("");
     var t=totals();$("#total").textContent=rm(t);
     $("#deposit-note").textContent="Deposit "+rm(CONFIG.deposit)+" untuk sahkan slot. Baki dibayar di studio.";
@@ -555,7 +564,7 @@ var BACKDROPS = [
         var s=fromMin(t),parts=state.date.split("-");var when=new Date(+parts[0],+parts[1]-1,+parts[2],Math.floor(t/60),t%60);
         var tooSoon=(when-now)<CONFIG.minNoticeHours*3600000;
         var clash=taken.some(function(b){var bs=toMin(b.time),be=bs+(b.mins||60);return t<be&&(t+len)>bs});
-        slots.push('<button type="button" class="opt" data-time="'+s+'" aria-pressed="'+(state.time===s)+'" '+((tooSoon||clash)?"disabled":"")+'><b>'+ampm(s)+'</b></button>')}
+        slots.push('<button type="button" class="opt" data-time="'+s+'" aria-pressed="'+(state.time===s)+'" '+((tooSoon||clash)?"disabled":"")+'><b>'+ampm(s).split(" ")[0]+'</b><small>'+ampm(s).split(" ").slice(1).join(" ")+'</small></button>')}
       h='<h3>Pilih masa</h3><p class="muted">'+niceDate(state.date)+' · sesi '+len+' minit</p>'+
         (CONFIG.apiUrl?'':'<p class="note"><span class="todo">Pratonton</span> Semakan slot penuh akan aktif selepas sistem tempahan disambung.</p>')+
         '<div class="slots">'+slots.join("")+'</div>'+navRow(!!state.time);
@@ -563,7 +572,9 @@ var BACKDROPS = [
     if(state.step===3){
       var extra=p?Math.max(0,state.pax-p.pax):0;
       h='<h3>Berapa orang?</h3><div class="count"><button type="button" data-pax="-1" aria-label="Kurang">−</button><output aria-live="polite">'+state.pax+'</output><button type="button" data-pax="1" aria-label="Tambah">+</button></div>'+
-        '<p class="muted">Pakej '+esc(p.name)+' termasuk hingga '+p.pax+' orang.'+(extra?' '+extra+' orang tambahan × '+rm(CONFIG.extraPaxPrice)+'.':'')+'</p>'+navRow(state.pax>0);
+        '<p class="muted">Pakej '+esc(p.name)+' termasuk hingga '+p.pax+' orang.'+(extra?' '+extra+' orang tambahan × '+rm(CONFIG.extraPaxPrice)+'.':'')+'</p>'+
+        '<div class="addon"><div><b>Tambah cetak 8R segera</b><small>'+CONFIG.print8r.pcs+' keping '+rm(CONFIG.print8r.price)+', siap dicetak di studio</small></div>'+
+        '<div class="count sm"><button type="button" data-prints="-1" aria-label="Kurang set cetakan">−</button><output aria-live="polite">'+(state.prints*CONFIG.print8r.pcs)+'</output><button type="button" data-prints="1" aria-label="Tambah set cetakan">+</button></div></div>'+navRow(state.pax>0);
     }
     if(state.step===4){
       h='<h3>Pilih backdrop</h3><div class="opts bds">'+BACKDROPS.map(function(b){return '<button type="button" class="opt bd" data-bd="'+b.id+'" aria-pressed="'+(state.bd===b.id)+'">'+(b.img?'<img src="'+b.img+'" alt="" loading="lazy" style="object-position:'+(b.pos||"center")+'">':'<i class="sw" style="background:'+b.color+'"></i>')+'<span><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small></span></button>'}).join("")+'</div>'+navRow(!!state.bd);
@@ -602,7 +613,7 @@ var BACKDROPS = [
     var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd}),t=totals();
     var msg="Salam Beeprography, saya nak sahkan tempahan studio:\n"+
       "No. tempahan: "+state.ref+"\nPakej: "+p.name+"\nTarikh: "+niceDate(state.date)+"\nMasa: "+ampm(state.time)+" ("+p.mins+" minit)\n"+
-      "Bilangan: "+state.pax+" orang\nBackdrop: "+bd.name+"\nJumlah: "+rm(t)+"\nNama: "+state.name+"\nTelefon: "+state.phone+
+      "Bilangan: "+state.pax+" orang\nBackdrop: "+bd.name+(state.prints?"\nCetak 8R segera: "+(state.prints*CONFIG.print8r.pcs)+" keping ("+rm(printCost())+")":"")+"\nJumlah: "+rm(t)+"\nNama: "+state.name+"\nTelefon: "+state.phone+
       (state.notes?"\nCatatan: "+state.notes:"")+"\n\nResit deposit "+rm(CONFIG.deposit)+" saya lampirkan.";
     return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
   }
@@ -620,6 +631,7 @@ var BACKDROPS = [
     if(t.hasAttribute("data-mon")){view.setMonth(view.getMonth()+ +t.getAttribute("data-mon"));render();return}
     if(t.hasAttribute("data-date")){state.date=t.getAttribute("data-date");state.time=null;render();return}
     if(t.hasAttribute("data-time")){state.time=t.getAttribute("data-time");render();return}
+    if(t.hasAttribute("data-prints")){state.prints=Math.max(0,Math.min(10,state.prints+ +t.getAttribute("data-prints")));render();return}
     if(t.hasAttribute("data-pax")){state.pax=Math.max(1,Math.min(20,state.pax+ +t.getAttribute("data-pax")));render();return}
     if(t.hasAttribute("data-bd")){state.bd=t.getAttribute("data-bd");render();return}
     if(t.hasAttribute("data-back")){go(state.step-1);return}
@@ -639,7 +651,7 @@ var BACKDROPS = [
   function submit(btn){
     state.ref="BPS-"+state.date.replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
     var p=pkg(),bd=BACKDROPS.find(function(b){return b.id===state.bd});
-    var data={ref:state.ref,package:p.name,mins:p.mins,date:state.date,time:state.time,pax:state.pax,backdrop:bd.name,total:totals(),deposit:CONFIG.deposit,name:state.name,phone:state.phone,email:state.email,notes:state.notes};
+    var data={ref:state.ref,package:p.name,mins:p.mins,date:state.date,time:state.time,pax:state.pax,prints8r:state.prints*CONFIG.print8r.pcs,backdrop:bd.name,total:totals(),deposit:CONFIG.deposit,name:state.name,phone:state.phone,email:state.email,notes:state.notes};
     var link=waLink();
     var win=window.open(link,"_blank");
     function done(){render();if(!win)location.href=link}
