@@ -494,7 +494,7 @@ var CONFIG = {
   bookAheadDays: 60,             // berapa hari ke depan boleh tempah
   minNoticeHours: 24,            // tempahan paling awal dari sekarang
   // URL Google Apps Script (diisi selepas skrip dipasang). Kosong = tiada semakan slot / tiada simpanan.
-  apiUrl: "",
+  apiUrl: "",   // tampal URL Web App (deployment "Website") di sini selepas pasang sistem tempahan
   payment: {
     bank: "[Nama bank]", account: "[No. akaun]", holder: "Beepro Enterprise",
     duitnowQr: "",               // contoh "../media/duitnow-qr.png"
@@ -671,7 +671,7 @@ var BACKDROPS = [
       h='<h3>Maklumat anda</h3><form id="f" novalidate style="display:grid;gap:14px">'+
         '<div class="field"><label for="f-name">Nama penuh</label><input id="f-name" name="name" autocomplete="name" value="'+esc(state.name)+'" required></div>'+
         '<div class="field"><label for="f-phone">No. telefon (WhatsApp)</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" value="'+esc(state.phone)+'" required></div>'+
-        '<div class="field"><label for="f-email">Emel (untuk pautan gambar)</label><input id="f-email" name="email" type="email" autocomplete="email" value="'+esc(state.email)+'"></div>'+
+        '<div class="field"><label for="f-email">Emel (untuk resit dan pautan gambar)</label><input id="f-email" name="email" type="email" autocomplete="email" value="'+esc(state.email)+'" required></div>'+
         '<div class="field"><label for="f-notes">Catatan (pilihan)</label><textarea id="f-notes" name="notes" placeholder="Tema pakaian, umur bayi, permintaan khas">'+esc(state.notes)+'</textarea></div>'+
         '<p class="err" id="f-err" hidden></p></form>'+navRow(true,"Semak dan bayar");
     }
@@ -690,7 +690,7 @@ var BACKDROPS = [
     }
     if(state.step===6&&state.ref){
       h='<div class="done-box"><span class="tick"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0F1A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
-        '<h3>Tempahan dihantar</h3><p>No. tempahan <b>'+esc(state.ref)+'</b>. Slot anda disahkan selepas kami terima resit bayaran di WhatsApp.</p>'+
+        '<h3>Tempahan dihantar</h3><p>No. tempahan <b>'+esc(state.ref)+'</b>. Hantar resit bayaran di WhatsApp. Selepas kami sahkan, anda akan terima emel pengesahan bersama resit di '+esc(state.email)+'.</p>'+
         '<a class="btn btn-main" id="wa-again" href="'+waLink()+'" target="_blank" rel="noopener">Buka WhatsApp semula</a></div>';
     }
     var no=(state.step===6&&state.ref)?'':'<p class="step-no">Langkah '+(state.step+1)+' daripada '+STEPS.length+'</p>';
@@ -734,7 +734,8 @@ var BACKDROPS = [
       if(state.step===5){
         var f=$("#f");state.name=f.name.value.trim();state.phone=f.phone.value.trim();state.email=f.email.value.trim();state.notes=f.notes.value.trim();
         var err=$("#f-err");
-        if(!state.name||state.phone.replace(/\D/g,"").length<9){err.textContent=!state.name?"Sila isi nama penuh.":"Sila isi nombor telefon yang betul.";err.hidden=false;return}
+        var badMail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email);
+        if(!state.name||state.phone.replace(/\D/g,"").length<9||badMail){err.textContent=!state.name?"Sila isi nama penuh.":badMail&&state.phone.replace(/\D/g,"").length>=9?"Sila isi emel yang betul. Resit akan dihantar ke emel ini.":"Sila isi nombor telefon yang betul.";err.hidden=false;return}
         go(6);return}
       if(state.step===6){submit(t);return}
       go(state.step+1);
