@@ -487,7 +487,7 @@ var CONFIG = {
   maxPax: 10,                    // had orang untuk sesi studio
   corporate: {price:100, photos:5, mins:30},          // corporate solo: 1 orang, 5 gambar
   product: {price:100, variantDiscount:50, variantMin:3, konsepPrice:130, designPrice:100, mins:60},  // Flat lay RM100 seproduk (variasi sama 3+ diskaun RM50); Konsep RM130 seproduk, tiada diskaun
-  deposit: 200,                  // bayaran awal maksimum; kalau jumlah kurang, bayar penuh
+  deposit: 50,                   // deposit untuk kunci slot; baki dibayar di studio
   print8r: {price:30, pcs:2},    // tambahan cetak 8R segera: RM30 untuk 2 keping
   openDays: [0,1,2,3,4,5,6],     // 0 = Ahad ... 6 = Sabtu
   openTime: "12:00", closeTime: "20:00",
@@ -497,7 +497,7 @@ var CONFIG = {
   apiUrl: "https://script.google.com/macros/s/AKfycby5u6jv9uo09dWe_U3-Idqeg5lNOMqULvqFGBB_iUoIq-ACNtUXGoYtHRlkBGttV5OnLg/exec",
   payment: {
     bank: "CIMB Bank", account: "8602512999", holder: "Beepro Enterprise",
-    duitnowQr: "",               // contoh "../media/duitnow-qr.png"
+    duitnowQr: "../media/duitnow-qr.png",               // contoh "../media/duitnow-qr.png"
     onlineLink: ""               // pautan ToyyibPay / Billplz jika ada
   }
 };
@@ -680,7 +680,9 @@ var BACKDROPS = [
       h='<h3>Bayaran</h3><p class="muted">'+(d2>=t2?'Bayar penuh '+rm(t2)+' untuk kunci slot anda.':'Bayar deposit '+rm(d2)+' untuk kunci slot anda. Baki '+rm(t2-d2)+' dibayar di studio.')+'</p>'+
         '<div class="pay">'+
           (pay.onlineLink?'<a class="btn btn-main" href="'+esc(pay.onlineLink)+'" target="_blank" rel="noopener">Bayar online (FPX / kad)</a>':'')+
-          (pay.duitnowQr?'<img src="'+esc(pay.duitnowQr)+'" alt="Kod QR DuitNow Beepro Enterprise" style="max-width:240px;justify-self:center;border-radius:8px">':'')+
+          (pay.duitnowQr?'<img src="'+esc(pay.duitnowQr)+'" alt="Kod QR DuitNow Beepro Enterprise" style="max-width:240px;justify-self:center;border-radius:8px">'+
+            '<a class="btn btn-line" href="'+esc(pay.duitnowQr)+'" download="QR-DuitNow-Beepro-Enterprise.png" style="justify-self:center">⬇ Muat turun kod QR</a>'+
+            '<p class="note" style="text-align:center;margin-top:-4px">Simpan gambar QR, kemudian buka app bank anda dan pilih DuitNow QR untuk scan dari galeri.</p>':'')+
           '<div class="row"><span class="muted">Bank</span><strong>'+esc(pay.bank)+'</strong></div>'+
           '<div class="row"><span class="muted">No. akaun</span><strong>'+esc(pay.account)+'</strong></div>'+
           '<div class="row"><span class="muted">Nama</span><strong>'+esc(pay.holder)+'</strong></div>'+
