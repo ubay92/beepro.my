@@ -122,7 +122,6 @@ section{padding-block:84px}
 .pl{display:grid;gap:0}
 .pl small{font-size:.78rem;color:var(--muted)}
 .pl b{font:400 1.7rem/1.1 var(--serif)}
-.pl b.tbd,.opt .p.tbd{font:600 .95rem/1.3 var(--sans);color:var(--accent)}
 .sub{display:grid;gap:10px}
 .sub>b{font-size:.92rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -484,7 +483,7 @@ var CONFIG = {
   editDays: "3",                 // hari untuk siap edit
   editedPhotos: "[__]",          // contoh "20" (dipaparkan di "Apa yang anda dapat")
   // HARGA
-  sessions: [{mins:30,price:200,label:"30 minit"},{mins:60,price:null,label:"1 jam"},{mins:120,price:650,label:"2 jam"}],
+  sessions: [{mins:30,price:200,label:"30 minit"},{mins:60,price:350,label:"1 jam"},{mins:120,price:650,label:"2 jam"}],
   maxPax: 10,                    // had orang untuk sesi studio
   corporate: {price:100, photos:5, mins:30},          // corporate solo: 1 orang, 5 gambar
   product: {price:100, variantDiscount:50, variantMin:3, konsepPrice:130, designPrice:100, mins:60},  // Flat lay RM100 seproduk (variasi sama 3+ diskaun RM50); Konsep RM130 seproduk, tiada diskaun
@@ -547,7 +546,7 @@ var BACKDROPS = [
 
   // package cards
   function priceLines(p){
-    if(p.kind==="session")return CONFIG.sessions.map(function(d){return '<span class="pl"><small>'+d.label+'</small><b'+(d.price==null?' class="tbd"':'')+'>'+ptxt(d.price)+'</b></span>'}).join("");
+    if(p.kind==="session")return CONFIG.sessions.map(function(d){return '<span class="pl"><small>'+d.label+'</small><b>'+rm(d.price)+'</b></span>'}).join("");
     if(p.kind==="corporate")return '<span class="pl"><small>'+CONFIG.corporate.photos+' gambar</small><b>'+rm(CONFIG.corporate.price)+'</b></span>';
     var c=CONFIG.product;return '<span class="pl"><small>Flat lay, 1 produk</small><b>'+rm(c.price)+'</b></span><span class="pl"><small>Flat lay, 3 variasi</small><b>'+rm(3*c.price-c.variantDiscount)+'</b></span><span class="pl"><small>Flat lay, 5 variasi</small><b>'+rm(5*c.price-c.variantDiscount)+'</b></span><span class="pl"><small>Konsep, 1 produk</small><b>'+rm(c.konsepPrice)+'</b></span><span class="pl"><small>Tambah design poster</small><b>+'+rm(c.designPrice)+'</b></span>';
   }
@@ -580,9 +579,7 @@ var BACKDROPS = [
     if(k==="corporate")return CONFIG.corporate.price;
     if(!state.pstyle)return null;return state.products*prodUnit()-prodDiscount()+state.designs*CONFIG.product.designPrice}
   function totals(){var b=baseCost();return b==null?null:b+(kind()==="product"?0:printCost())}
-  function ptxt(n){return n==null?"Ikut jenis shoot":rm(n)}
-  function depositOf(t){return t==null?CONFIG.deposit:Math.min(CONFIG.deposit,t)}
-  function tbd(){return kind()==="session"&&baseCost()==null}
+  function depositOf(t){return t==null?null:Math.min(CONFIG.deposit,t)}
   function pkgLabel(){var p=pkg();if(!p)return"—";var k=p.kind;
     if(k==="session")return p.name+(state.stype?" · "+state.stype:"")+" · "+durLabel();
     if(k==="corporate")return p.name+" · "+CONFIG.corporate.photos+" gambar";
@@ -597,7 +594,6 @@ var BACKDROPS = [
     if(state.prints&&kind()!=="product")rows.push(["Cetak 8R segera",(state.prints*CONFIG.print8r.pcs)+" keping · "+rm(printCost())]);
     $("#sum").innerHTML=rows.map(function(r){return"<div><dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd></div>"}).join("");
     var t=totals();$("#total").textContent=rm(t);
-    if(tbd()){$("#total").textContent="Ikut shoot";$("#deposit-note").textContent="Harga 1 jam ikut jenis shoot. Kami sahkan harga di WhatsApp. Bayar deposit "+rm(CONFIG.deposit)+" untuk kunci slot.";return}
     var dp=depositOf(t);$("#deposit-note").textContent=t==null?"":dp>=t?"Bayar penuh "+rm(t)+" untuk sahkan slot.":"Bayar deposit "+rm(dp)+" untuk sahkan slot. Baki "+rm(t-dp)+" dibayar di studio.";
   }
 
@@ -620,7 +616,7 @@ var BACKDROPS = [
       h='<h3>Pilih pakej</h3><div class="opts">'+PACKAGES.map(function(x){return '<button type="button" class="opt" data-pkg="'+x.id+'" aria-pressed="'+(state.pkg===x.id)+'"><b>'+esc(x.name)+'</b><small>'+esc(x.desc)+'</small><span class="p">'+from[x.kind]+'</span></button>'}).join("")+'</div>';
       if(kind()==="session"){
         h+='<div class="sub"><b>Jenis sesi</b><div class="chips">'+SESSION_TYPES.map(function(t){return '<button type="button" class="chip" data-stype="'+t+'" aria-pressed="'+(state.stype===t)+'">'+t+'</button>'}).join("")+'</div></div>'+
-           '<div class="sub"><b>Tempoh sesi</b><div class="opts durs">'+CONFIG.sessions.map(function(d){return '<button type="button" class="opt" data-dur="'+d.mins+'" aria-pressed="'+(state.dur===d.mins)+'"><b>'+d.label+'</b><span class="p'+(d.price==null?' tbd':'')+'">'+ptxt(d.price)+'</span></button>'}).join("")+'</div></div>';
+           '<div class="sub"><b>Tempoh sesi</b><div class="opts durs">'+CONFIG.sessions.map(function(d){return '<button type="button" class="opt" data-dur="'+d.mins+'" aria-pressed="'+(state.dur===d.mins)+'"><b>'+d.label+'</b><span class="p">'+rm(d.price)+'</span></button>'}).join("")+'</div></div>';
       }
       if(kind()==="product"){
         h+='<div class="sub"><b>Gaya gambar produk</b><div class="opts bds">'+PRODUCT_STYLES.map(function(b){var pr=b.id==="konsep"?CONFIG.product.konsepPrice:CONFIG.product.price;return '<button type="button" class="opt bd" data-pstyle="'+b.id+'" aria-pressed="'+(state.pstyle===b.id)+'"><img src="'+b.img+'" alt="" loading="lazy" style="object-position:'+(b.pos||"center")+'"><span><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small><span class="p">'+rm(pr)+' / produk</span></span><span class="thumbs">'+b.samples.map(function(u){return '<img src="'+u+'" alt="" loading="lazy">'}).join("")+'</span></button>'}).join("")+'</div></div>';
@@ -681,7 +677,7 @@ var BACKDROPS = [
     }
     if(state.step===6&&!state.ref){
       var t2=totals(),d2=depositOf(t2),pay=CONFIG.payment;
-      h='<h3>Bayaran</h3><p class="muted">'+(tbd()?'Bayar deposit '+rm(d2)+' untuk kunci slot anda. Harga penuh sesi 1 jam ikut jenis shoot, kami sahkan di WhatsApp.':d2>=t2?'Bayar penuh '+rm(t2)+' untuk kunci slot anda.':'Bayar deposit '+rm(d2)+' untuk kunci slot anda. Baki '+rm(t2-d2)+' dibayar di studio.')+'</p>'+
+      h='<h3>Bayaran</h3><p class="muted">'+(d2>=t2?'Bayar penuh '+rm(t2)+' untuk kunci slot anda.':'Bayar deposit '+rm(d2)+' untuk kunci slot anda. Baki '+rm(t2-d2)+' dibayar di studio.')+'</p>'+
         '<div class="pay">'+
           (pay.onlineLink?'<a class="btn btn-main" href="'+esc(pay.onlineLink)+'" target="_blank" rel="noopener">Bayar online (FPX / kad)</a>':'')+
           (pay.duitnowQr?'<img src="'+esc(pay.duitnowQr)+'" alt="Kod QR DuitNow Beepro Enterprise" style="max-width:240px;justify-self:center;border-radius:8px">':'')+
@@ -705,7 +701,7 @@ var BACKDROPS = [
     var p=pkg(),bd=bdObj(),t=totals();
     var msg="Salam Beeprography, saya nak sahkan tempahan studio:\n"+
       "No. tempahan: "+state.ref+"\nPakej: "+pkgLabel()+"\nTarikh: "+niceDate(state.date)+"\nMasa: "+ampm(state.time)+" ("+slotMins()+" minit)\n"+
-      "Bilangan: "+countLabel()+"\nBackdrop: "+bd.name+(state.prints&&kind()!=="product"?"\nCetak 8R segera: "+(state.prints*CONFIG.print8r.pcs)+" keping ("+rm(printCost())+")":"")+"\nJumlah: "+(tbd()?"Ikut jenis shoot (mohon sahkan)":rm(t))+"\nNama: "+state.name+"\nTelefon: "+state.phone+
+      "Bilangan: "+countLabel()+"\nBackdrop: "+bd.name+(state.prints&&kind()!=="product"?"\nCetak 8R segera: "+(state.prints*CONFIG.print8r.pcs)+" keping ("+rm(printCost())+")":"")+"\nJumlah: "+rm(t)+"\nNama: "+state.name+"\nTelefon: "+state.phone+
       (kind()==="product"&&state.designs?"\nDesign poster produk: "+state.designs+" ("+rm(state.designs*CONFIG.product.designPrice)+")":"")+(state.pstyle==="konsep"&&kind()==="product"?"\nSaya akan bawa prop sendiri.":"")+(state.notes?"\nCatatan: "+state.notes:"")+"\n\nResit bayaran "+rm(depositOf(t))+" saya lampirkan.";
     return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
   }
