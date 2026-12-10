@@ -498,6 +498,8 @@ var CONFIG = {
   minNoticeHours: 24,            // tempahan paling awal dari sekarang
   // URL Google Apps Script (diisi selepas skrip dipasang). Kosong = tiada semakan slot / tiada simpanan.
   apiUrl: "https://script.google.com/macros/s/AKfycby5u6jv9uo09dWe_U3-Idqeg5lNOMqULvqFGBB_iUoIq-ACNtUXGoYtHRlkBGttV5OnLg/exec",
+  // Google Ads conversion tracking. id = "AW-xxxxxxxxx"; booking/whatsapp = conversion label. Kosong = tiada tracking.
+  ads: { id: "", booking: "", whatsapp: "" },
   payment: {
     bank: "CIMB Bank", account: "8602512999", holder: "Beepro Enterprise",
     duitnowQr: "../media/duitnow-qr.png",               // contoh "../media/duitnow-qr.png"
@@ -748,13 +750,27 @@ var BACKDROPS = [
   });
   $("#panes").addEventListener("input",function(e){if(e.target.form&&e.target.form.id==="f"){state[e.target.name]=e.target.value}});
 
+  // Google Ads conversion tracking
+  var ADS=CONFIG.ads||{};
+  if(ADS.id){
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag("js",new Date());gtag("config",ADS.id);
+    var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ADS.id);document.head.appendChild(gs);
+  }
+  function convert(label,extra){
+    if(!ADS.id||!label||!window.gtag)return;
+    var o={send_to:ADS.id+"/"+label};for(var k in extra)o[k]=extra[k];
+    try{gtag("event","conversion",o)}catch(e){}
+  }
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me"]');if(a)convert(ADS.whatsapp,{})});
+
   function submit(btn){
     state.ref="BPS-"+state.date.replace(/-/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
     var p=pkg(),bd=bdObj();
     var data={ref:state.ref,package:pkgLabel(),mins:slotMins(),date:state.date,time:state.time,pax:kind()==="product"?0:state.pax,products:kind()==="product"?state.products:0,designs:kind()==="product"?state.designs:0,prints8r:kind()==="product"?0:state.prints*CONFIG.print8r.pcs,backdrop:bd.name,total:totals(),deposit:depositOf(totals()),name:state.name,phone:state.phone,email:state.email,notes:state.notes};
     var link=waLink();
     var win=window.open(link,"_blank");
-    function done(){render();if(!win)location.href=link}
+    function done(){convert(ADS.booking,{value:depositOf(totals()),currency:"MYR",transaction_id:data.ref});render();if(!win)location.href=link}
     if(!CONFIG.apiUrl){done();return}
     btn.disabled=true;btn.textContent="Menghantar…";
     fetch(CONFIG.apiUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
